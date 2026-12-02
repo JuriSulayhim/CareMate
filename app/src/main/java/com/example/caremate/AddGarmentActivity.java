@@ -35,6 +35,11 @@ public class AddGarmentActivity extends AppCompatActivity {
         super.onCreate(savedInstanceState);
         setContentView(R.layout.activity_add_clothing);
 
+        // Show the back arrow (←) in the app bar
+        if (getSupportActionBar() != null) {
+            getSupportActionBar().setDisplayHomeAsUpEnabled(true);
+        }
+
         dbHelper = new DatabaseHelper(this);
         editName = findViewById(R.id.editName);
         editType = findViewById(R.id.editType);
@@ -222,5 +227,12 @@ public class AddGarmentActivity extends AppCompatActivity {
             e.printStackTrace();
             return null;
         }
+    }
+
+    /** Back arrow in the app bar: close this screen and return to the previous one */
+    @Override
+    public boolean onSupportNavigateUp() {
+        finish();
+        return true;
     }
 }

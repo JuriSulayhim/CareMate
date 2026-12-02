@@ -51,6 +51,11 @@ public class LaundryActivity extends AppCompatActivity implements OnMapReadyCall
         super.onCreate(savedInstanceState);
         setContentView(R.layout.activity_nearby);
 
+        // Show the back arrow (←) in the app bar
+        if (getSupportActionBar() != null) {
+            getSupportActionBar().setDisplayHomeAsUpEnabled(true);
+        }
+
         dbHelper = new DatabaseHelper(this);
         laundryList = findViewById(R.id.laundryList);
         txtStatus = findViewById(R.id.txtStatus);
@@ -214,5 +219,12 @@ public class LaundryActivity extends AppCompatActivity implements OnMapReadyCall
             });
             laundryList.addView(row);
         }
+    }
+
+    /** Back arrow in the app bar: close this screen and return to the previous one */
+    @Override
+    public boolean onSupportNavigateUp() {
+        finish();
+        return true;
     }
 }

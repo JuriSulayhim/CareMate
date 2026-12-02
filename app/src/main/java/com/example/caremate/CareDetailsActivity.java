@@ -26,6 +26,11 @@ public class CareDetailsActivity extends AppCompatActivity {
         super.onCreate(savedInstanceState);
         setContentView(R.layout.activity_care_details);
 
+        // Show the back arrow (←) in the app bar
+        if (getSupportActionBar() != null) {
+            getSupportActionBar().setDisplayHomeAsUpEnabled(true);
+        }
+
         dbHelper = new DatabaseHelper(this);
 
         // Lecture 6: read the garment id that was sent with the intent
@@ -115,5 +120,12 @@ public class CareDetailsActivity extends AppCompatActivity {
             return DatabaseHelper.COL_DELICATE;
         }
         return null;
+    }
+
+    /** Back arrow in the app bar: close this screen and return to the previous one */
+    @Override
+    public boolean onSupportNavigateUp() {
+        finish();
+        return true;
     }
 }

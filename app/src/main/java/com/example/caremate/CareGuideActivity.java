@@ -17,6 +17,11 @@ public class CareGuideActivity extends AppCompatActivity {
         super.onCreate(savedInstanceState);
         setContentView(R.layout.activity_care_guide);
 
+        // Show the back arrow (←) in the app bar
+        if (getSupportActionBar() != null) {
+            getSupportActionBar().setDisplayHomeAsUpEnabled(true);
+        }
+
         TableLayout tableGuide = findViewById(R.id.tableGuide);
         DatabaseHelper dbHelper = new DatabaseHelper(this);
         ArrayList<CareGuide> guides = dbHelper.getAllCareGuides();
@@ -42,5 +47,12 @@ public class CareGuideActivity extends AppCompatActivity {
         cell.setPadding(16, 16, 16, 16);
         cell.setTextColor(getResources().getColor(R.color.text_dark));
         return cell;
+    }
+
+    /** Back arrow in the app bar: close this screen and return to the previous one */
+    @Override
+    public boolean onSupportNavigateUp() {
+        finish();
+        return true;
     }
 }

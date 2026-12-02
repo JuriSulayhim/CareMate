@@ -28,6 +28,11 @@ public class GarmentActivity extends AppCompatActivity {
         super.onCreate(savedInstanceState);
         setContentView(R.layout.activity_my_clothes);
 
+        // Show the back arrow (←) in the app bar
+        if (getSupportActionBar() != null) {
+            getSupportActionBar().setDisplayHomeAsUpEnabled(true);
+        }
+
         dbHelper = new DatabaseHelper(this);
         garmentList = findViewById(R.id.garmentList);
         txtEmpty = findViewById(R.id.txtEmpty);
@@ -106,5 +111,12 @@ public class GarmentActivity extends AppCompatActivity {
         }
         imageView.setImageBitmap(null);
         imageView.setBackgroundResource(garment.getColorRes());
+    }
+
+    /** Back arrow in the app bar: close this screen and return to the previous one */
+    @Override
+    public boolean onSupportNavigateUp() {
+        finish();
+        return true;
     }
 }

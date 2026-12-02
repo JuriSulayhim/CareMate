@@ -27,6 +27,11 @@ public class LaundryDetailsActivity extends AppCompatActivity implements OnMapRe
         super.onCreate(savedInstanceState);
         setContentView(R.layout.activity_laundry_details);
 
+        // Show the back arrow (←) in the app bar
+        if (getSupportActionBar() != null) {
+            getSupportActionBar().setDisplayHomeAsUpEnabled(true);
+        }
+
         // Lecture 6: get the data sent from Nearby Laundries
         Intent intent = getIntent();
         int laundryId = intent.getIntExtra(LaundryActivity.EXTRA_LAUNDRY_ID, -1);
@@ -111,5 +116,12 @@ public class LaundryDetailsActivity extends AppCompatActivity implements OnMapRe
                 .title(laundry.getName())
                 .snippet(laundry.getServicesText()));
         googleMap.moveCamera(CameraUpdateFactory.newLatLngZoom(position, 15));
+    }
+
+    /** Back arrow in the app bar: close this screen and return to the previous one */
+    @Override
+    public boolean onSupportNavigateUp() {
+        finish();
+        return true;
     }
 }
