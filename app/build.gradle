@@ -24,4 +24,6 @@ dependencies {
     implementation 'androidx.appcompat:appcompat:1.7.0'
     // Lecture 12-13: Google Maps
     implementation 'com.google.android.gms:play-services-maps:18.2.0'
+    // Fixes "Duplicate class kotlin..." (makes all Kotlin library versions the same)
+    implementation platform('org.jetbrains.kotlin:kotlin-bom:1.8.22')
 }
