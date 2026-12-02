@@ -1,0 +1,206 @@
+<?xml version="1.0" encoding="utf-8"?>
+<!-- Screen 4: Care Details -->
+<LinearLayout xmlns:android="http://schemas.android.com/apk/res/android"
+    android:layout_width="match_parent"
+    android:layout_height="match_parent"
+    android:background="@color/background"
+    android:orientation="vertical">
+
+    <ScrollView
+        android:layout_width="match_parent"
+        android:layout_height="0dp"
+        android:layout_weight="1">
+
+        <LinearLayout
+            android:layout_width="match_parent"
+            android:layout_height="wrap_content"
+            android:orientation="vertical"
+            android:padding="20dp">
+
+            <!-- Dark header card: photo + name -->
+            <LinearLayout
+                android:layout_width="match_parent"
+                android:layout_height="wrap_content"
+                android:background="@drawable/bg_header_dark"
+                android:gravity="center_vertical"
+                android:orientation="horizontal"
+                android:padding="18dp">
+
+                <ImageView
+                    android:id="@+id/imgGarment"
+                    android:layout_width="84dp"
+                    android:layout_height="100dp"
+                    android:contentDescription="@string/add_photo"
+                    android:scaleType="centerCrop" />
+
+                <LinearLayout
+                    android:layout_width="0dp"
+                    android:layout_height="wrap_content"
+                    android:layout_marginStart="18dp"
+                    android:layout_weight="1"
+                    android:orientation="vertical">
+
+                    <TextView
+                        android:id="@+id/txtName"
+                        android:layout_width="wrap_content"
+                        android:layout_height="wrap_content"
+                        android:textColor="@color/white"
+                        android:textSize="24sp"
+                        android:textStyle="bold" />
+
+                    <TextView
+                        android:id="@+id/txtMaterial"
+                        android:layout_width="wrap_content"
+                        android:layout_height="wrap_content"
+                        android:layout_marginTop="4dp"
+                        android:textColor="@color/text_light"
+                        android:textSize="14sp" />
+
+                    <TextView
+                        android:id="@+id/txtDelicate"
+                        android:layout_width="wrap_content"
+                        android:layout_height="wrap_content"
+                        android:layout_marginTop="10dp"
+                        android:background="@drawable/bg_warning"
+                        android:paddingStart="12dp"
+                        android:paddingTop="5dp"
+                        android:paddingEnd="12dp"
+                        android:paddingBottom="5dp"
+                        android:text="@string/delicate_warning"
+                        android:textColor="@color/warning"
+                        android:textSize="13sp"
+                        android:textStyle="bold" />
+                </LinearLayout>
+            </LinearLayout>
+
+            <TextView
+                style="@style/SectionTitle"
+                android:text="@string/recommended_care" />
+
+            <!-- Lecture 2: TableLayout - label on the left, value on the right -->
+            <TableLayout
+                android:layout_width="match_parent"
+                android:layout_height="wrap_content"
+                android:background="@drawable/bg_card"
+                android:paddingStart="18dp"
+                android:paddingTop="6dp"
+                android:paddingEnd="18dp"
+                android:paddingBottom="6dp"
+                android:stretchColumns="1">
+
+                <TableRow>
+                    <TextView
+                        style="@style/TableLabel"
+                        android:drawableStart="@drawable/ic_hand"
+                        android:text="@string/wash_method" />
+                    <TextView
+                        android:id="@+id/txtWash"
+                        style="@style/TableValue" />
+                </TableRow>
+
+                <View
+                    android:layout_height="1dp"
+                    android:background="@color/border" />
+
+                <TableRow>
+                    <TextView
+                        style="@style/TableLabel"
+                        android:drawableStart="@drawable/ic_temperature"
+                        android:drawableTint="@color/teal"
+                        android:text="@string/temperature" />
+                    <TextView
+                        android:id="@+id/txtTemperature"
+                        style="@style/TableValue" />
+                </TableRow>
+
+                <View
+                    android:layout_height="1dp"
+                    android:background="@color/border" />
+
+                <TableRow>
+                    <TextView
+                        style="@style/TableLabel"
+                        android:drawableStart="@drawable/ic_no_bleach"
+                        android:drawableTint="@color/red"
+                        android:text="@string/bleach" />
+                    <TextView
+                        style="@style/TableValue"
+                        android:text="@string/no_bleach"
+                        android:textColor="@color/red" />
+                </TableRow>
+
+                <View
+                    android:layout_height="1dp"
+                    android:background="@color/border" />
+
+                <TableRow>
+                    <TextView
+                        style="@style/TableLabel"
+                        android:drawableStart="@drawable/ic_sparkle"
+                        android:drawableTint="@color/gold"
+                        android:text="@string/embellishment" />
+                    <TextView
+                        android:id="@+id/txtEmbellishment"
+                        style="@style/TableValue" />
+                </TableRow>
+            </TableLayout>
+
+            <TextView
+                style="@style/SectionTitle"
+                android:text="@string/special_care" />
+
+            <TextView
+                android:id="@+id/txtSpecialCare"
+                android:layout_width="match_parent"
+                android:layout_height="wrap_content"
+                android:background="@drawable/bg_card"
+                android:lineSpacingExtra="5dp"
+                android:padding="18dp"
+                android:textColor="@color/text_dark"
+                android:textSize="15sp" />
+
+            <!-- Edit and Delete side by side -->
+            <LinearLayout
+                android:layout_width="match_parent"
+                android:layout_height="wrap_content"
+                android:layout_marginTop="20dp"
+                android:orientation="horizontal">
+
+                <Button
+                    android:id="@+id/btnEdit"
+                    style="@style/ButtonOutline"
+                    android:layout_width="0dp"
+                    android:layout_height="50dp"
+                    android:layout_marginEnd="6dp"
+                    android:layout_weight="1"
+                    android:drawableStart="@drawable/ic_edit"
+                    android:text="@string/edit" />
+
+                <Button
+                    android:id="@+id/btnDelete"
+                    style="@style/ButtonDanger"
+                    android:layout_width="0dp"
+                    android:layout_height="50dp"
+                    android:layout_marginStart="6dp"
+                    android:layout_weight="1"
+                    android:drawableStart="@drawable/ic_delete"
+                    android:text="@string/delete" />
+            </LinearLayout>
+        </LinearLayout>
+    </ScrollView>
+
+    <!-- Find Laundry fixed at the bottom -->
+    <LinearLayout
+        android:layout_width="match_parent"
+        android:layout_height="wrap_content"
+        android:background="@color/white"
+        android:elevation="8dp"
+        android:padding="16dp">
+
+        <Button
+            android:id="@+id/btnFindLaundry"
+            style="@style/ButtonPrimary"
+            android:drawableStart="@drawable/ic_pin"
+            android:text="@string/find_laundry" />
+    </LinearLayout>
+</LinearLayout>

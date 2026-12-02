@@ -1,0 +1,57 @@
+<?xml version="1.0" encoding="utf-8"?>
+<!-- Screen 2: My Clothes -->
+<LinearLayout xmlns:android="http://schemas.android.com/apk/res/android"
+    android:layout_width="match_parent"
+    android:layout_height="match_parent"
+    android:background="@color/background"
+    android:orientation="vertical">
+
+    <TextView
+        android:id="@+id/txtEmpty"
+        android:layout_width="match_parent"
+        android:layout_height="wrap_content"
+        android:layout_margin="20dp"
+        android:background="@drawable/bg_dashed"
+        android:drawableTop="@drawable/ic_hanger"
+        android:drawablePadding="10dp"
+        android:drawableTint="@color/text_grey"
+        android:gravity="center"
+        android:padding="28dp"
+        android:text="@string/no_clothes"
+        android:textColor="@color/text_grey"
+        android:textSize="15sp"
+        android:visibility="gone" />
+
+    <!-- The list takes all free space (weight 1) -->
+    <ScrollView
+        android:layout_width="match_parent"
+        android:layout_height="0dp"
+        android:layout_weight="1"
+        android:clipToPadding="false"
+        android:paddingStart="16dp"
+        android:paddingTop="16dp"
+        android:paddingEnd="16dp">
+
+        <!-- One row (item_garment.xml) is added here for each garment in the database -->
+        <LinearLayout
+            android:id="@+id/garmentList"
+            android:layout_width="match_parent"
+            android:layout_height="wrap_content"
+            android:orientation="vertical" />
+    </ScrollView>
+
+    <!-- Bottom bar with the Add button -->
+    <LinearLayout
+        android:layout_width="match_parent"
+        android:layout_height="wrap_content"
+        android:background="@color/white"
+        android:elevation="8dp"
+        android:padding="16dp">
+
+        <Button
+            android:id="@+id/btnAdd"
+            style="@style/ButtonPrimary"
+            android:drawableStart="@drawable/ic_add"
+            android:text="@string/add_clothing" />
+    </LinearLayout>
+</LinearLayout>

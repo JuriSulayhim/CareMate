@@ -1,0 +1,62 @@
+<?xml version="1.0" encoding="utf-8"?>
+<!-- Care Guide (FR4): a table filled from the CareGuide table in the database -->
+<ScrollView xmlns:android="http://schemas.android.com/apk/res/android"
+    android:layout_width="match_parent"
+    android:layout_height="match_parent"
+    android:background="@color/background">
+
+    <LinearLayout
+        android:layout_width="match_parent"
+        android:layout_height="wrap_content"
+        android:orientation="vertical"
+        android:padding="16dp">
+
+        <TextView
+            android:layout_width="match_parent"
+            android:layout_height="wrap_content"
+            android:layout_marginBottom="14dp"
+            android:background="@drawable/bg_card"
+            android:drawableStart="@drawable/ic_book"
+            android:drawablePadding="12dp"
+            android:drawableTint="@color/gold"
+            android:gravity="center_vertical"
+            android:padding="16dp"
+            android:text="@string/care_guide_intro"
+            android:textColor="@color/text_dark"
+            android:textSize="14sp" />
+
+        <TableLayout
+            android:id="@+id/tableGuide"
+            android:layout_width="match_parent"
+            android:layout_height="wrap_content"
+            android:background="@drawable/bg_card"
+            android:padding="6dp"
+            android:shrinkColumns="3"
+            android:stretchColumns="3">
+
+            <!-- Header row; the other rows are added in CareGuideActivity -->
+            <TableRow android:background="@drawable/bg_table_header">
+                <TextView
+                    android:padding="10dp"
+                    android:text="@string/col_material"
+                    android:textColor="@color/white"
+                    android:textStyle="bold" />
+                <TextView
+                    android:padding="10dp"
+                    android:text="@string/col_wash"
+                    android:textColor="@color/white"
+                    android:textStyle="bold" />
+                <TextView
+                    android:padding="10dp"
+                    android:text="@string/col_temp"
+                    android:textColor="@color/white"
+                    android:textStyle="bold" />
+                <TextView
+                    android:padding="10dp"
+                    android:text="@string/col_care"
+                    android:textColor="@color/white"
+                    android:textStyle="bold" />
+            </TableRow>
+        </TableLayout>
+    </LinearLayout>
+</ScrollView>

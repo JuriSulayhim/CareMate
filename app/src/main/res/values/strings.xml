@@ -1,0 +1,103 @@
+<?xml version="1.0" encoding="utf-8"?>
+<resources>
+    <string name="app_name">CareMate</string>
+
+    <!-- Activity titles (shown in the app bar) -->
+    <string name="title_my_clothes">My Clothes</string>
+    <string name="title_add_clothing">Add Clothing</string>
+    <string name="title_edit_clothing">Edit Clothing</string>
+    <string name="title_care_details">Care Details</string>
+    <string name="title_nearby">Nearby Laundries</string>
+    <string name="title_laundry_details">Laundry Details</string>
+    <string name="title_care_guide">Care Guide</string>
+
+    <!-- Screen 1: Home -->
+    <string name="welcome">Welcome</string>
+    <string name="welcome_sub">Smart Clothing Care &amp; Laundry Finder</string>
+    <string name="care_reminder">Care reminder</string>
+    <string name="no_reminder">Add your clothes to get care reminders.</string>
+    <string name="my_clothes">My Clothes</string>
+    <string name="find_laundry">Find Laundry</string>
+    <string name="care_guide">Care Guide</string>
+    <string name="nearby">Nearby</string>
+    <string name="recently_added">Recently added</string>
+    <string name="nothing_yet">Nothing added yet</string>
+
+    <!-- Options menu (Lecture 2) -->
+    <string name="menu_my_clothes">My Clothes</string>
+    <string name="menu_nearby">Nearby Laundries</string>
+    <string name="menu_care_guide">Care Guide</string>
+
+    <!-- Screen 2: My Clothes -->
+    <string name="add_clothing">+ Add Clothing</string>
+    <string name="no_clothes">You have no clothes yet. Tap Add Clothing.</string>
+
+    <!-- Screen 3: Add Clothing -->
+    <string name="add_photo">Add photo (optional)</string>
+    <string name="name">Name</string>
+    <string name="name_hint">e.g. Black Abaya</string>
+    <string name="garment_type">Garment type</string>
+    <string name="garment_type_hint">Abaya, Clothes, Scarf or Delicate</string>
+    <string name="material">Material</string>
+    <string name="material_hint">e.g. Silk blend, Chiffon, Cotton</string>
+    <string name="embellishment">Embellishment</string>
+    <string name="embellishment_hint">None, Embroidery, Beads or Sequins</string>
+    <string name="suggest_care">Suggest care from the guide</string>
+    <string name="wash_method">Wash method</string>
+    <string name="wash_method_hint">Hand wash, Machine (gentle) or Dry clean</string>
+    <string name="temperature">Temperature</string>
+    <string name="temperature_hint">e.g. 30°C or Cold</string>
+    <string name="special_care">Special care</string>
+    <string name="special_care_hint">e.g. No bleach. Dry flat in the shade.</string>
+    <string name="section_garment">Garment</string>
+    <string name="section_care">Care</string>
+    <string name="save">Save</string>
+    <string name="name_required">Please enter a name</string>
+    <string name="material_required">Enter the material first</string>
+    <string name="care_suggested">Care steps filled from the guide</string>
+    <string name="saved">Saved</string>
+    <string name="photo_error">Could not load the photo</string>
+
+    <!-- Screen 4: Care Details -->
+    <string name="delicate_warning">⚠ Delicate</string>
+    <string name="recommended_care">Recommended care</string>
+    <string name="bleach">Bleach</string>
+    <string name="no_bleach">No bleach</string>
+    <string name="edit">Edit</string>
+    <string name="delete">Delete</string>
+    <string name="deleted">Deleted</string>
+
+    <!-- Screen 5: Nearby Laundries -->
+    <string name="filter_by_service">Filter by service</string>
+    <string name="filter_all">All</string>
+    <string name="filter_hand_wash">Hand wash</string>
+    <string name="filter_dry_clean">Dry clean</string>
+    <string name="filter_delicate">Delicate</string>
+    <string name="filter_embellishment">Embellishment</string>
+    <string name="loading">Loading laundries…</string>
+    <string name="no_laundries">No laundry offers this service</string>
+    <string name="airplane_on">Airplane mode is ON. The map needs an internet connection.</string>
+    <string name="airplane_off">Airplane mode is OFF</string>
+
+    <!-- Screen 6: Laundry Details -->
+    <string name="services">Services</string>
+    <string name="call">Call</string>
+    <string name="directions">Directions</string>
+    <string name="no_phone">No phone number for this laundry</string>
+    <string name="no_app">No app found to do this</string>
+
+    <!-- Care Guide -->
+    <string name="care_guide_intro">How to wash each fabric. Tap Suggest care when adding clothes to use this guide.</string>
+    <string name="col_material">Material</string>
+    <string name="col_wash">Wash</string>
+    <string name="col_temp">Temp</string>
+    <string name="col_care">Special care</string>
+
+    <!-- Lecture 4: string array resource -->
+    <string-array name="garment_types">
+        <item>Abaya</item>
+        <item>Clothes</item>
+        <item>Scarf</item>
+        <item>Delicate</item>
+    </string-array>
+</resources>
