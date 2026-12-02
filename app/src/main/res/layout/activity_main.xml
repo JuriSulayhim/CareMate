@@ -2,7 +2,8 @@
 <!-- Screen 1: Home -->
 <ScrollView xmlns:android="http://schemas.android.com/apk/res/android"
     android:layout_width="match_parent"
-    android:layout_height="match_parent">
+    android:layout_height="match_parent"
+    android:background="@color/background">
 
     <LinearLayout
         android:layout_width="match_parent"
@@ -10,34 +11,67 @@
         android:orientation="vertical"
         android:padding="20dp">
 
-        <TextView
-            android:layout_width="wrap_content"
-            android:layout_height="wrap_content"
-            android:text="@string/welcome"
-            android:textColor="@color/text_dark"
-            android:textSize="30sp"
-            android:textStyle="bold" />
-
-        <TextView
-            android:layout_width="wrap_content"
-            android:layout_height="wrap_content"
-            android:text="@string/welcome_sub"
-            android:textColor="@color/text_grey"
-            android:textSize="14sp" />
-
-        <!-- Care reminder box -->
+        <!-- Header: title on the left, round "C" on the right -->
         <LinearLayout
             android:layout_width="match_parent"
             android:layout_height="wrap_content"
-            android:layout_marginTop="20dp"
+            android:gravity="center_vertical"
+            android:orientation="horizontal">
+
+            <LinearLayout
+                android:layout_width="0dp"
+                android:layout_height="wrap_content"
+                android:layout_weight="1"
+                android:orientation="vertical">
+
+                <TextView
+                    android:layout_width="wrap_content"
+                    android:layout_height="wrap_content"
+                    android:text="@string/welcome"
+                    android:textColor="@color/text_dark"
+                    android:textSize="30sp"
+                    android:textStyle="bold" />
+
+                <TextView
+                    android:layout_width="wrap_content"
+                    android:layout_height="wrap_content"
+                    android:layout_marginTop="2dp"
+                    android:text="@string/welcome_sub"
+                    android:textColor="@color/text_grey"
+                    android:textSize="14sp" />
+            </LinearLayout>
+
+            <TextView
+                android:layout_width="48dp"
+                android:layout_height="48dp"
+                android:background="@drawable/bg_reminder"
+                android:gravity="center"
+                android:text="C"
+                android:textColor="@color/white"
+                android:textSize="20sp"
+                android:textStyle="bold" />
+        </LinearLayout>
+
+        <!-- Care reminder card -->
+        <LinearLayout
+            android:layout_width="match_parent"
+            android:layout_height="wrap_content"
+            android:layout_marginTop="22dp"
             android:background="@drawable/bg_reminder"
             android:orientation="vertical"
-            android:padding="18dp">
+            android:padding="20dp">
 
             <TextView
                 android:layout_width="wrap_content"
                 android:layout_height="wrap_content"
+                android:alpha="0.9"
+                android:drawableStart="@drawable/ic_bell"
+                android:drawablePadding="8dp"
+                android:drawableTint="@color/white"
+                android:gravity="center_vertical"
+                android:letterSpacing="0.05"
                 android:text="@string/care_reminder"
+                android:textAllCaps="true"
                 android:textColor="@color/white"
                 android:textSize="13sp"
                 android:textStyle="bold" />
@@ -46,14 +80,15 @@
                 android:id="@+id/txtReminder"
                 android:layout_width="match_parent"
                 android:layout_height="wrap_content"
-                android:layout_marginTop="8dp"
+                android:layout_marginTop="10dp"
+                android:lineSpacingExtra="3dp"
                 android:text="@string/no_reminder"
                 android:textColor="@color/white"
-                android:textSize="18sp"
+                android:textSize="19sp"
                 android:textStyle="bold" />
         </LinearLayout>
 
-        <!-- Row 1 of the menu buttons (Lecture 2: weight) -->
+        <!-- 2 x 2 tiles (Lecture 2: weight) -->
         <LinearLayout
             android:layout_width="match_parent"
             android:layout_height="wrap_content"
@@ -62,69 +97,58 @@
 
             <Button
                 android:id="@+id/btnMyClothes"
-                android:layout_width="0dp"
-                android:layout_height="100dp"
-                android:layout_marginEnd="6dp"
-                android:layout_weight="1"
-                android:text="@string/my_clothes"
-                android:textAllCaps="false"
-                android:textSize="16sp" />
+                style="@style/HomeTile"
+                android:layout_marginEnd="7dp"
+                android:drawableTop="@drawable/ic_hanger"
+                android:text="@string/my_clothes" />
 
             <Button
                 android:id="@+id/btnFindLaundry"
-                android:layout_width="0dp"
-                android:layout_height="100dp"
-                android:layout_marginStart="6dp"
-                android:layout_weight="1"
-                android:text="@string/find_laundry"
-                android:textAllCaps="false"
-                android:textSize="16sp" />
+                style="@style/HomeTile"
+                android:layout_marginStart="7dp"
+                android:drawableTop="@drawable/ic_laundry"
+                android:drawableTint="@color/teal"
+                android:text="@string/find_laundry" />
         </LinearLayout>
 
-        <!-- Row 2 -->
         <LinearLayout
             android:layout_width="match_parent"
             android:layout_height="wrap_content"
-            android:layout_marginTop="8dp"
+            android:layout_marginTop="14dp"
             android:orientation="horizontal">
 
             <Button
                 android:id="@+id/btnCareGuide"
-                android:layout_width="0dp"
-                android:layout_height="100dp"
-                android:layout_marginEnd="6dp"
-                android:layout_weight="1"
-                android:text="@string/care_guide"
-                android:textAllCaps="false"
-                android:textSize="16sp" />
+                style="@style/HomeTile"
+                android:layout_marginEnd="7dp"
+                android:drawableTop="@drawable/ic_book"
+                android:drawableTint="@color/gold"
+                android:text="@string/care_guide" />
 
             <Button
                 android:id="@+id/btnNearby"
-                android:layout_width="0dp"
-                android:layout_height="100dp"
-                android:layout_marginStart="6dp"
-                android:layout_weight="1"
-                android:text="@string/nearby"
-                android:textAllCaps="false"
-                android:textSize="16sp" />
+                style="@style/HomeTile"
+                android:layout_marginStart="7dp"
+                android:drawableTop="@drawable/ic_map"
+                android:drawableTint="@color/green"
+                android:text="@string/nearby" />
         </LinearLayout>
 
         <TextView
-            android:layout_width="wrap_content"
-            android:layout_height="wrap_content"
-            android:layout_marginTop="24dp"
-            android:text="@string/recently_added"
-            android:textColor="@color/text_dark"
-            android:textSize="16sp"
-            android:textStyle="bold" />
+            style="@style/SectionTitle"
+            android:text="@string/recently_added" />
 
         <TextView
             android:id="@+id/txtRecent"
             android:layout_width="match_parent"
             android:layout_height="wrap_content"
-            android:layout_marginTop="8dp"
             android:background="@drawable/bg_card"
-            android:padding="16dp"
+            android:drawableStart="@drawable/ic_hanger"
+            android:drawablePadding="14dp"
+            android:drawableTint="@color/primary"
+            android:gravity="center_vertical"
+            android:lineSpacingExtra="3dp"
+            android:padding="18dp"
             android:text="@string/nothing_yet"
             android:textColor="@color/text_dark"
             android:textSize="15sp" />

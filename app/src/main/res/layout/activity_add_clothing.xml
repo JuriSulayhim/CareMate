@@ -1,161 +1,163 @@
 <?xml version="1.0" encoding="utf-8"?>
 <!-- Screen 3: Add / Edit Clothing -->
-<ScrollView xmlns:android="http://schemas.android.com/apk/res/android"
+<LinearLayout xmlns:android="http://schemas.android.com/apk/res/android"
     android:layout_width="match_parent"
-    android:layout_height="match_parent">
+    android:layout_height="match_parent"
+    android:background="@color/background"
+    android:orientation="vertical">
 
+    <ScrollView
+        android:layout_width="match_parent"
+        android:layout_height="0dp"
+        android:layout_weight="1">
+
+        <LinearLayout
+            android:layout_width="match_parent"
+            android:layout_height="wrap_content"
+            android:orientation="vertical"
+            android:padding="20dp">
+
+            <!-- Optional photo: preview + button side by side -->
+            <LinearLayout
+                android:layout_width="match_parent"
+                android:layout_height="wrap_content"
+                android:background="@drawable/bg_dashed"
+                android:gravity="center_vertical"
+                android:orientation="horizontal"
+                android:padding="14dp">
+
+                <ImageView
+                    android:id="@+id/imgPhoto"
+                    android:layout_width="80dp"
+                    android:layout_height="80dp"
+                    android:background="@drawable/bg_icon_box"
+                    android:contentDescription="@string/add_photo"
+                    android:scaleType="centerCrop" />
+
+                <Button
+                    android:id="@+id/btnPhoto"
+                    style="@style/ButtonOutline"
+                    android:layout_width="0dp"
+                    android:layout_height="48dp"
+                    android:layout_marginStart="14dp"
+                    android:layout_weight="1"
+                    android:drawableStart="@drawable/ic_camera"
+                    android:text="@string/add_photo"
+                    android:textSize="14sp" />
+            </LinearLayout>
+
+            <TextView
+                style="@style/SectionTitle"
+                android:layout_marginBottom="0dp"
+                android:text="@string/section_garment" />
+
+            <TextView
+                style="@style/FieldLabel"
+                android:text="@string/name" />
+
+            <EditText
+                android:id="@+id/editName"
+                style="@style/FieldInput"
+                android:hint="@string/name_hint"
+                android:importantForAutofill="no"
+                android:inputType="textCapWords" />
+
+            <TextView
+                style="@style/FieldLabel"
+                android:text="@string/garment_type" />
+
+            <EditText
+                android:id="@+id/editType"
+                style="@style/FieldInput"
+                android:hint="@string/garment_type_hint"
+                android:importantForAutofill="no"
+                android:inputType="textCapWords" />
+
+            <TextView
+                style="@style/FieldLabel"
+                android:text="@string/material" />
+
+            <EditText
+                android:id="@+id/editMaterial"
+                style="@style/FieldInput"
+                android:hint="@string/material_hint"
+                android:importantForAutofill="no"
+                android:inputType="textCapSentences" />
+
+            <TextView
+                style="@style/FieldLabel"
+                android:text="@string/embellishment" />
+
+            <EditText
+                android:id="@+id/editEmbellishment"
+                style="@style/FieldInput"
+                android:hint="@string/embellishment_hint"
+                android:importantForAutofill="no"
+                android:inputType="textCapSentences" />
+
+            <TextView
+                style="@style/SectionTitle"
+                android:layout_marginBottom="8dp"
+                android:text="@string/section_care" />
+
+            <!-- FR3: fills the 3 fields below from the CareGuide table -->
+            <Button
+                android:id="@+id/btnSuggest"
+                style="@style/ButtonOutline"
+                android:layout_height="50dp"
+                android:drawableStart="@drawable/ic_bulb"
+                android:text="@string/suggest_care"
+                android:textSize="14sp" />
+
+            <TextView
+                style="@style/FieldLabel"
+                android:text="@string/wash_method" />
+
+            <EditText
+                android:id="@+id/editWash"
+                style="@style/FieldInput"
+                android:hint="@string/wash_method_hint"
+                android:importantForAutofill="no"
+                android:inputType="textCapSentences" />
+
+            <TextView
+                style="@style/FieldLabel"
+                android:text="@string/temperature" />
+
+            <EditText
+                android:id="@+id/editTemperature"
+                style="@style/FieldInput"
+                android:hint="@string/temperature_hint"
+                android:importantForAutofill="no"
+                android:inputType="text" />
+
+            <TextView
+                style="@style/FieldLabel"
+                android:text="@string/special_care" />
+
+            <EditText
+                android:id="@+id/editSpecialCare"
+                style="@style/FieldInput"
+                android:hint="@string/special_care_hint"
+                android:importantForAutofill="no"
+                android:inputType="textMultiLine|textCapSentences"
+                android:gravity="top"
+                android:minLines="3" />
+        </LinearLayout>
+    </ScrollView>
+
+    <!-- Save button fixed at the bottom -->
     <LinearLayout
         android:layout_width="match_parent"
         android:layout_height="wrap_content"
-        android:orientation="vertical"
-        android:padding="20dp">
-
-        <!-- Optional photo -->
-        <ImageView
-            android:id="@+id/imgPhoto"
-            android:layout_width="120dp"
-            android:layout_height="120dp"
-            android:layout_gravity="center_horizontal"
-            android:background="@drawable/bg_card"
-            android:contentDescription="@string/add_photo"
-            android:scaleType="centerCrop" />
-
-        <Button
-            android:id="@+id/btnPhoto"
-            android:layout_width="wrap_content"
-            android:layout_height="wrap_content"
-            android:layout_gravity="center_horizontal"
-            android:text="@string/add_photo"
-            android:textAllCaps="false" />
-
-        <TextView
-            android:layout_width="wrap_content"
-            android:layout_height="wrap_content"
-            android:layout_marginTop="14dp"
-            android:text="@string/name"
-            android:textColor="@color/text_dark"
-            android:textStyle="bold" />
-
-        <EditText
-            android:id="@+id/editName"
-            android:layout_width="match_parent"
-            android:layout_height="wrap_content"
-            android:hint="@string/name_hint"
-            android:importantForAutofill="no"
-            android:inputType="textCapWords" />
-
-        <TextView
-            android:layout_width="wrap_content"
-            android:layout_height="wrap_content"
-            android:layout_marginTop="14dp"
-            android:text="@string/garment_type"
-            android:textColor="@color/text_dark"
-            android:textStyle="bold" />
-
-        <EditText
-            android:id="@+id/editType"
-            android:layout_width="match_parent"
-            android:layout_height="wrap_content"
-            android:hint="@string/garment_type_hint"
-            android:importantForAutofill="no"
-            android:inputType="textCapWords" />
-
-        <TextView
-            android:layout_width="wrap_content"
-            android:layout_height="wrap_content"
-            android:layout_marginTop="14dp"
-            android:text="@string/material"
-            android:textColor="@color/text_dark"
-            android:textStyle="bold" />
-
-        <EditText
-            android:id="@+id/editMaterial"
-            android:layout_width="match_parent"
-            android:layout_height="wrap_content"
-            android:hint="@string/material_hint"
-            android:importantForAutofill="no"
-            android:inputType="textCapSentences" />
-
-        <TextView
-            android:layout_width="wrap_content"
-            android:layout_height="wrap_content"
-            android:layout_marginTop="14dp"
-            android:text="@string/embellishment"
-            android:textColor="@color/text_dark"
-            android:textStyle="bold" />
-
-        <EditText
-            android:id="@+id/editEmbellishment"
-            android:layout_width="match_parent"
-            android:layout_height="wrap_content"
-            android:hint="@string/embellishment_hint"
-            android:importantForAutofill="no"
-            android:inputType="textCapSentences" />
-
-        <!-- FR3: fills the 3 fields below from the CareGuide table -->
-        <Button
-            android:id="@+id/btnSuggest"
-            android:layout_width="match_parent"
-            android:layout_height="wrap_content"
-            android:layout_marginTop="10dp"
-            android:text="@string/suggest_care"
-            android:textAllCaps="false" />
-
-        <TextView
-            android:layout_width="wrap_content"
-            android:layout_height="wrap_content"
-            android:layout_marginTop="14dp"
-            android:text="@string/wash_method"
-            android:textColor="@color/text_dark"
-            android:textStyle="bold" />
-
-        <EditText
-            android:id="@+id/editWash"
-            android:layout_width="match_parent"
-            android:layout_height="wrap_content"
-            android:hint="@string/wash_method_hint"
-            android:importantForAutofill="no"
-            android:inputType="textCapSentences" />
-
-        <TextView
-            android:layout_width="wrap_content"
-            android:layout_height="wrap_content"
-            android:layout_marginTop="14dp"
-            android:text="@string/temperature"
-            android:textColor="@color/text_dark"
-            android:textStyle="bold" />
-
-        <EditText
-            android:id="@+id/editTemperature"
-            android:layout_width="match_parent"
-            android:layout_height="wrap_content"
-            android:hint="@string/temperature_hint"
-            android:importantForAutofill="no"
-            android:inputType="text" />
-
-        <TextView
-            android:layout_width="wrap_content"
-            android:layout_height="wrap_content"
-            android:layout_marginTop="14dp"
-            android:text="@string/special_care"
-            android:textColor="@color/text_dark"
-            android:textStyle="bold" />
-
-        <EditText
-            android:id="@+id/editSpecialCare"
-            android:layout_width="match_parent"
-            android:layout_height="wrap_content"
-            android:hint="@string/special_care_hint"
-            android:importantForAutofill="no"
-            android:inputType="textMultiLine|textCapSentences" />
+        android:background="@color/white"
+        android:elevation="8dp"
+        android:padding="16dp">
 
         <Button
             android:id="@+id/btnSave"
-            android:layout_width="match_parent"
-            android:layout_height="wrap_content"
-            android:layout_marginTop="20dp"
-            android:text="@string/save"
-            android:textAllCaps="false"
-            android:textSize="16sp" />
+            style="@style/ButtonPrimary"
+            android:drawableStart="@drawable/ic_check"
+            android:text="@string/save" />
     </LinearLayout>
-</ScrollView>
+</LinearLayout>

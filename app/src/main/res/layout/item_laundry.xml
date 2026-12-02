@@ -3,26 +3,41 @@
 <RelativeLayout xmlns:android="http://schemas.android.com/apk/res/android"
     android:layout_width="match_parent"
     android:layout_height="wrap_content"
-    android:layout_marginBottom="10dp"
+    android:layout_marginBottom="12dp"
     android:background="@drawable/bg_card"
-    android:padding="14dp">
+    android:padding="16dp">
+
+    <!-- Pin icon on the left -->
+    <ImageView
+        android:id="@+id/imgPin"
+        android:layout_width="48dp"
+        android:layout_height="48dp"
+        android:layout_alignParentStart="true"
+        android:layout_centerVertical="true"
+        android:background="@drawable/bg_icon_box"
+        android:contentDescription="@string/title_laundry_details"
+        android:padding="12dp"
+        android:src="@drawable/ic_pin"
+        android:tint="@color/primary" />
 
     <TextView
         android:id="@+id/txtName"
         android:layout_width="wrap_content"
         android:layout_height="wrap_content"
-        android:layout_alignParentStart="true"
+        android:layout_marginStart="14dp"
+        android:layout_toEndOf="@id/imgPin"
         android:textColor="@color/text_dark"
-        android:textSize="16sp"
+        android:textSize="17sp"
         android:textStyle="bold" />
 
     <TextView
         android:id="@+id/txtDistance"
         android:layout_width="wrap_content"
         android:layout_height="wrap_content"
-        android:layout_alignParentEnd="true"
         android:layout_alignTop="@id/txtName"
+        android:layout_alignParentEnd="true"
         android:textColor="@color/text_dark"
+        android:textSize="14sp"
         android:textStyle="bold" />
 
     <TextView
@@ -30,15 +45,20 @@
         android:layout_width="wrap_content"
         android:layout_height="wrap_content"
         android:layout_below="@id/txtName"
-        android:layout_marginTop="4dp"
-        android:textColor="@color/text_grey" />
+        android:layout_alignStart="@id/txtName"
+        android:layout_marginTop="3dp"
+        android:textColor="@color/star"
+        android:textSize="14sp"
+        android:textStyle="bold" />
 
     <TextView
         android:id="@+id/txtServices"
         android:layout_width="wrap_content"
         android:layout_height="wrap_content"
         android:layout_below="@id/txtRating"
-        android:layout_marginTop="2dp"
+        android:layout_alignStart="@id/txtName"
+        android:layout_marginTop="3dp"
         android:textColor="@color/green"
+        android:textSize="13sp"
         android:textStyle="bold" />
 </RelativeLayout>
