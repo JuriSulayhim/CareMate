@@ -1,0 +1,357 @@
+package com.example.caremate;
+
+import android.content.ContentValues;
+import android.content.Context;
+import android.database.Cursor;
+import android.database.sqlite.SQLiteDatabase;
+import android.database.sqlite.SQLiteOpenHelper;
+
+import java.util.ArrayList;
+
+/**
+ * Lecture 8: creates and manages the SQLite database.
+ * Tables: garment, laundry, care_guide (same as the project report).
+ */
+public class DatabaseHelper extends SQLiteOpenHelper {
+
+    private static final String DB_NAME = "CareMateDB";
+    private static final int DB_VERSION = 1;
+
+    // Garment table
+    public static final String TABLE_GARMENT = "garment";
+    public static final String COL_GARMENT_ID = "garment_id";
+    public static final String COL_NAME = "name";
+    public static final String COL_TYPE = "garment_type";
+    public static final String COL_MATERIAL = "material";
+    public static final String COL_EMBELLISHMENT = "embellishment";
+    public static final String COL_IMAGE = "image_path";
+    public static final String COL_DETAILS = "additional_details";
+    public static final String COL_WASH = "wash_method";
+    public static final String COL_TEMPERATURE = "temperature";
+
+    // Laundry table
+    public static final String TABLE_LAUNDRY = "laundry";
+    public static final String COL_LAUNDRY_ID = "laundry_id";
+    public static final String COL_LAUNDRY_NAME = "name";
+    public static final String COL_LAT = "latitude";
+    public static final String COL_LNG = "longitude";
+    public static final String COL_HAND_WASH = "hand_wash";
+    public static final String COL_DRY_CLEAN = "dry_clean";
+    public static final String COL_DELICATE = "delicate_cleaning";
+    public static final String COL_RATING = "rating";
+    public static final String COL_EMBELLISHMENT_CARE = "embellishment_care";
+    public static final String COL_PHONE = "phone";
+    public static final String COL_ADDRESS = "address";
+
+    // CareGuide table
+    public static final String TABLE_CARE = "care_guide";
+    public static final String COL_CARE_ID = "care_id";
+    public static final String COL_CARE_TYPE = "garment_type";
+    public static final String COL_CARE_MATERIAL = "material";
+    public static final String COL_CARE_WASH = "wash_method";
+    public static final String COL_CARE_TEMP = "temperature";
+    public static final String COL_CARE_SPECIAL = "special_care";
+    public static final String COL_CARE_EMBELLISHMENT = "embellishment";
+
+    public DatabaseHelper(Context context) {
+        super(context, DB_NAME, null, DB_VERSION);
+    }
+
+    @Override
+    public void onCreate(SQLiteDatabase db) {
+        String sqlGarment = "CREATE TABLE " + TABLE_GARMENT + " ( " +
+                COL_GARMENT_ID + " INTEGER PRIMARY KEY AUTOINCREMENT, " +
+                COL_NAME + " TEXT NOT NULL, " +
+                COL_TYPE + " TEXT, " +
+                COL_MATERIAL + " TEXT, " +
+                COL_EMBELLISHMENT + " TEXT, " +
+                COL_IMAGE + " TEXT, " +
+                COL_DETAILS + " TEXT, " +
+                COL_WASH + " TEXT, " +
+                COL_TEMPERATURE + " TEXT );";
+        db.execSQL(sqlGarment);
+
+        String sqlLaundry = "CREATE TABLE " + TABLE_LAUNDRY + " ( " +
+                COL_LAUNDRY_ID + " INTEGER PRIMARY KEY AUTOINCREMENT, " +
+                COL_LAUNDRY_NAME + " TEXT NOT NULL, " +
+                COL_LAT + " REAL, " +
+                COL_LNG + " REAL, " +
+                COL_HAND_WASH + " INTEGER, " +
+                COL_DRY_CLEAN + " INTEGER, " +
+                COL_DELICATE + " INTEGER, " +
+                COL_RATING + " REAL, " +
+                COL_EMBELLISHMENT_CARE + " INTEGER, " +
+                COL_PHONE + " TEXT, " +
+                COL_ADDRESS + " TEXT );";
+        db.execSQL(sqlLaundry);
+
+        String sqlCare = "CREATE TABLE " + TABLE_CARE + " ( " +
+                COL_CARE_ID + " INTEGER PRIMARY KEY AUTOINCREMENT, " +
+                COL_CARE_TYPE + " TEXT, " +
+                COL_CARE_MATERIAL + " TEXT, " +
+                COL_CARE_WASH + " TEXT, " +
+                COL_CARE_TEMP + " INTEGER, " +
+                COL_CARE_SPECIAL + " TEXT, " +
+                COL_CARE_EMBELLISHMENT + " TEXT );";
+        db.execSQL(sqlCare);
+
+        addSampleData(db);
+    }
+
+    @Override
+    public void onUpgrade(SQLiteDatabase db, int oldVersion, int newVersion) {
+        db.execSQL("DROP TABLE IF EXISTS " + TABLE_GARMENT);
+        db.execSQL("DROP TABLE IF EXISTS " + TABLE_LAUNDRY);
+        db.execSQL("DROP TABLE IF EXISTS " + TABLE_CARE);
+        onCreate(db);
+    }
+
+    // ------------------------------------------------------------------ sample data
+
+    private void addSampleData(SQLiteDatabase db) {
+        // Care guide (one row per material)
+        insertCare(db, "Silk blend", "Hand wash", 30, "Use a mild detergent. Do not wring. Dry flat in the shade and iron on low heat.");
+        insertCare(db, "Silk", "Dry clean", 0, "Dry clean only. Keep on a padded hanger away from sunlight.");
+        insertCare(db, "Chiffon", "Hand wash", 0, "Wash in cold water. Roll in a towel to dry. Iron on the lowest heat.");
+        insertCare(db, "Crepe", "Hand wash", 30, "Do not soak for long. Hang to dry and iron inside out.");
+        insertCare(db, "Satin", "Hand wash", 0, "Wash in cold water and dry flat away from heat.");
+        insertCare(db, "Lace", "Hand wash", 0, "Wash inside a mesh bag. Dry flat.");
+        insertCare(db, "Cotton", "Machine (gentle)", 40, "Wash with similar colours. Tumble dry low or hang to dry.");
+        insertCare(db, "Linen", "Machine (gentle)", 30, "Iron while still a little damp.");
+
+        // Sample clothes
+        insertGarment(db, new Garment("Black Abaya", "Abaya", "Silk blend", "Embroidery", "Hand wash", "30°C",
+                "Turn inside out to protect the embroidery. Use a mild detergent. Dry flat in the shade.", ""));
+        insertGarment(db, new Garment("Pink Dress", "Clothes", "Cotton", "None", "Machine (gentle)", "40°C",
+                "Wash with similar colours. Tumble dry low or hang to dry.", ""));
+        insertGarment(db, new Garment("Silk Scarf", "Scarf", "Silk", "None", "Dry clean", "Cold",
+                "Dry clean only. Keep on a padded hanger away from sunlight.", ""));
+
+        // Sample laundries near IAU (replace with real laundries, phone numbers and addresses)
+        insertLaundry(db, "Laundry A", 26.3620, 50.1830, 1, 0, 1, 1, 4.8, "", "[LAUNDRY ADDRESS]");
+        insertLaundry(db, "Laundry B", 26.3450, 50.1700, 0, 1, 1, 0, 4.5, "", "[LAUNDRY ADDRESS]");
+        insertLaundry(db, "Laundry C", 26.3700, 50.1650, 1, 1, 0, 1, 4.2, "", "[LAUNDRY ADDRESS]");
+    }
+
+    private void insertCare(SQLiteDatabase db, String material, String wash, int temp, String special) {
+        ContentValues values = new ContentValues();
+        values.put(COL_CARE_TYPE, "Any");
+        values.put(COL_CARE_MATERIAL, material);
+        values.put(COL_CARE_WASH, wash);
+        values.put(COL_CARE_TEMP, temp);
+        values.put(COL_CARE_SPECIAL, special);
+        values.put(COL_CARE_EMBELLISHMENT, "Any");
+        db.insert(TABLE_CARE, null, values);
+    }
+
+    private void insertLaundry(SQLiteDatabase db, String name, double lat, double lng, int handWash,
+                               int dryClean, int delicate, int embellishment, double rating,
+                               String phone, String address) {
+        ContentValues values = new ContentValues();
+        values.put(COL_LAUNDRY_NAME, name);
+        values.put(COL_LAT, lat);
+        values.put(COL_LNG, lng);
+        values.put(COL_HAND_WASH, handWash);
+        values.put(COL_DRY_CLEAN, dryClean);
+        values.put(COL_DELICATE, delicate);
+        values.put(COL_EMBELLISHMENT_CARE, embellishment);
+        values.put(COL_RATING, rating);
+        values.put(COL_PHONE, phone);
+        values.put(COL_ADDRESS, address);
+        db.insert(TABLE_LAUNDRY, null, values);
+    }
+
+    // ------------------------------------------------------------------ garments (FR1, FR2)
+
+    private ContentValues garmentValues(Garment garment) {
+        ContentValues values = new ContentValues();
+        values.put(COL_NAME, garment.getName());
+        values.put(COL_TYPE, garment.getType());
+        values.put(COL_MATERIAL, garment.getMaterial());
+        values.put(COL_EMBELLISHMENT, garment.getEmbellishment());
+        values.put(COL_WASH, garment.getWashMethod());
+        values.put(COL_TEMPERATURE, garment.getTemperature());
+        values.put(COL_DETAILS, garment.getSpecialCare());
+        values.put(COL_IMAGE, garment.getImagePath());
+        return values;
+    }
+
+    private long insertGarment(SQLiteDatabase db, Garment garment) {
+        return db.insert(TABLE_GARMENT, null, garmentValues(garment));
+    }
+
+    /** Insert method: returns the id of the new row */
+    public long addGarment(Garment garment) {
+        SQLiteDatabase db = this.getWritableDatabase();
+        return insertGarment(db, garment);
+    }
+
+    /** Update method */
+    public boolean updateGarment(Garment garment) {
+        SQLiteDatabase db = this.getWritableDatabase();
+        return db.update(TABLE_GARMENT, garmentValues(garment),
+                COL_GARMENT_ID + "=" + garment.getId(), null) > 0;
+    }
+
+    /** Delete method */
+    public boolean deleteGarment(int id) {
+        SQLiteDatabase db = this.getWritableDatabase();
+        return db.delete(TABLE_GARMENT, COL_GARMENT_ID + "=" + id, null) > 0;
+    }
+
+    /** All garments, newest first */
+    public ArrayList<Garment> getAllGarments() {
+        ArrayList<Garment> list = new ArrayList<>();
+        SQLiteDatabase db = this.getReadableDatabase();
+        Cursor cursor = db.rawQuery("SELECT * FROM " + TABLE_GARMENT +
+                " ORDER BY " + COL_GARMENT_ID + " DESC", null);
+        while (cursor.moveToNext()) {
+            list.add(readGarment(cursor));
+        }
+        cursor.close();
+        return list;
+    }
+
+    /** One garment by id, or null if it was deleted */
+    public Garment getGarment(int id) {
+        Garment garment = null;
+        SQLiteDatabase db = this.getReadableDatabase();
+        Cursor cursor = db.rawQuery("SELECT * FROM " + TABLE_GARMENT +
+                " WHERE " + COL_GARMENT_ID + "=" + id, null);
+        if (cursor.moveToFirst()) {
+            garment = readGarment(cursor);
+        }
+        cursor.close();
+        return garment;
+    }
+
+    private Garment readGarment(Cursor cursor) {
+        int idCol = cursor.getColumnIndex(COL_GARMENT_ID);
+        int nameCol = cursor.getColumnIndex(COL_NAME);
+        int typeCol = cursor.getColumnIndex(COL_TYPE);
+        int materialCol = cursor.getColumnIndex(COL_MATERIAL);
+        int embCol = cursor.getColumnIndex(COL_EMBELLISHMENT);
+        int washCol = cursor.getColumnIndex(COL_WASH);
+        int tempCol = cursor.getColumnIndex(COL_TEMPERATURE);
+        int detailsCol = cursor.getColumnIndex(COL_DETAILS);
+        int imageCol = cursor.getColumnIndex(COL_IMAGE);
+
+        Garment garment = new Garment();
+        garment.setId(cursor.getInt(idCol));
+        garment.setName(cursor.getString(nameCol));
+        garment.setType(cursor.getString(typeCol));
+        garment.setMaterial(cursor.getString(materialCol));
+        garment.setEmbellishment(cursor.getString(embCol));
+        garment.setWashMethod(cursor.getString(washCol));
+        garment.setTemperature(cursor.getString(tempCol));
+        garment.setSpecialCare(cursor.getString(detailsCol));
+        garment.setImagePath(cursor.getString(imageCol));
+        return garment;
+    }
+
+    // ------------------------------------------------------------------ laundries (FR5, FR6, FR7)
+
+    /**
+     * @param serviceColumn for example COL_HAND_WASH, or null to get all laundries
+     */
+    public ArrayList<Laundry> getLaundries(String serviceColumn) {
+        ArrayList<Laundry> list = new ArrayList<>();
+        String sql = "SELECT * FROM " + TABLE_LAUNDRY;
+        if (serviceColumn != null) {
+            sql += " WHERE " + serviceColumn + "=1";
+        }
+        SQLiteDatabase db = this.getReadableDatabase();
+        Cursor cursor = db.rawQuery(sql, null);
+        while (cursor.moveToNext()) {
+            list.add(readLaundry(cursor));
+        }
+        cursor.close();
+        return list;
+    }
+
+    public Laundry getLaundry(int id) {
+        Laundry laundry = null;
+        SQLiteDatabase db = this.getReadableDatabase();
+        Cursor cursor = db.rawQuery("SELECT * FROM " + TABLE_LAUNDRY +
+                " WHERE " + COL_LAUNDRY_ID + "=" + id, null);
+        if (cursor.moveToFirst()) {
+            laundry = readLaundry(cursor);
+        }
+        cursor.close();
+        return laundry;
+    }
+
+    private Laundry readLaundry(Cursor cursor) {
+        int idCol = cursor.getColumnIndex(COL_LAUNDRY_ID);
+        int nameCol = cursor.getColumnIndex(COL_LAUNDRY_NAME);
+        int latCol = cursor.getColumnIndex(COL_LAT);
+        int lngCol = cursor.getColumnIndex(COL_LNG);
+        int handCol = cursor.getColumnIndex(COL_HAND_WASH);
+        int dryCol = cursor.getColumnIndex(COL_DRY_CLEAN);
+        int delicateCol = cursor.getColumnIndex(COL_DELICATE);
+        int embCol = cursor.getColumnIndex(COL_EMBELLISHMENT_CARE);
+        int ratingCol = cursor.getColumnIndex(COL_RATING);
+        int phoneCol = cursor.getColumnIndex(COL_PHONE);
+        int addressCol = cursor.getColumnIndex(COL_ADDRESS);
+
+        Laundry laundry = new Laundry();
+        laundry.setId(cursor.getInt(idCol));
+        laundry.setName(cursor.getString(nameCol));
+        laundry.setLatitude(cursor.getDouble(latCol));
+        laundry.setLongitude(cursor.getDouble(lngCol));
+        laundry.setHandWash(cursor.getInt(handCol) == 1);
+        laundry.setDryClean(cursor.getInt(dryCol) == 1);
+        laundry.setDelicateCleaning(cursor.getInt(delicateCol) == 1);
+        laundry.setEmbellishmentCare(cursor.getInt(embCol) == 1);
+        laundry.setRating(cursor.getDouble(ratingCol));
+        laundry.setPhone(cursor.getString(phoneCol));
+        laundry.setAddress(cursor.getString(addressCol));
+        return laundry;
+    }
+
+    // ------------------------------------------------------------------ care guide (FR3, FR4)
+
+    public ArrayList<CareGuide> getAllCareGuides() {
+        ArrayList<CareGuide> list = new ArrayList<>();
+        SQLiteDatabase db = this.getReadableDatabase();
+        Cursor cursor = db.rawQuery("SELECT * FROM " + TABLE_CARE, null);
+        while (cursor.moveToNext()) {
+            list.add(readCare(cursor));
+        }
+        cursor.close();
+        return list;
+    }
+
+    /** Finds the care guide for a material (not case sensitive), or null if there is none */
+    public CareGuide getCareGuide(String material) {
+        CareGuide care = null;
+        SQLiteDatabase db = this.getReadableDatabase();
+        Cursor cursor = db.rawQuery("SELECT * FROM " + TABLE_CARE +
+                " WHERE " + COL_CARE_MATERIAL + " = ? COLLATE NOCASE", new String[]{material});
+        if (cursor.moveToFirst()) {
+            care = readCare(cursor);
+        }
+        cursor.close();
+        return care;
+    }
+
+    private CareGuide readCare(Cursor cursor) {
+        int idCol = cursor.getColumnIndex(COL_CARE_ID);
+        int typeCol = cursor.getColumnIndex(COL_CARE_TYPE);
+        int materialCol = cursor.getColumnIndex(COL_CARE_MATERIAL);
+        int washCol = cursor.getColumnIndex(COL_CARE_WASH);
+        int tempCol = cursor.getColumnIndex(COL_CARE_TEMP);
+        int specialCol = cursor.getColumnIndex(COL_CARE_SPECIAL);
+        int embCol = cursor.getColumnIndex(COL_CARE_EMBELLISHMENT);
+
+        CareGuide care = new CareGuide();
+        care.setId(cursor.getInt(idCol));
+        care.setGarmentType(cursor.getString(typeCol));
+        care.setMaterial(cursor.getString(materialCol));
+        care.setWashMethod(cursor.getString(washCol));
+        care.setTemperature(cursor.getInt(tempCol));
+        care.setSpecialCare(cursor.getString(specialCol));
+        care.setEmbellishment(cursor.getString(embCol));
+        return care;
+    }
+}

@@ -1,0 +1,110 @@
+package com.example.caremate;
+
+import android.content.Intent;
+import android.graphics.Bitmap;
+import android.graphics.BitmapFactory;
+import android.os.Bundle;
+import android.view.View;
+import android.widget.Button;
+import android.widget.ImageView;
+import android.widget.LinearLayout;
+import android.widget.TextView;
+
+import androidx.appcompat.app.AppCompatActivity;
+
+import java.util.ArrayList;
+
+/** Screen 2 - My Clothes (FR1: view all garments) */
+public class GarmentActivity extends AppCompatActivity {
+
+    public static final String EXTRA_GARMENT_ID = "garment_id";
+
+    private DatabaseHelper dbHelper;
+    private LinearLayout garmentList;
+    private TextView txtEmpty;
+
+    @Override
+    protected void onCreate(Bundle savedInstanceState) {
+        super.onCreate(savedInstanceState);
+        setContentView(R.layout.activity_my_clothes);
+
+        dbHelper = new DatabaseHelper(this);
+        garmentList = findViewById(R.id.garmentList);
+        txtEmpty = findViewById(R.id.txtEmpty);
+
+        Button btnAdd = findViewById(R.id.btnAdd);
+        btnAdd.setOnClickListener(new View.OnClickListener() {
+            @Override
+            public void onClick(View v) {
+                Intent intent = new Intent(GarmentActivity.this, AddGarmentActivity.class);
+                startActivity(intent);
+            }
+        });
+    }
+
+    // Reload the list every time the screen is shown (after adding, editing or deleting)
+    @Override
+    protected void onResume() {
+        super.onResume();
+        showGarments();
+    }
+
+    private void showGarments() {
+        garmentList.removeAllViews();
+        ArrayList<Garment> garments = dbHelper.getAllGarments();
+
+        if (garments.isEmpty()) {
+            txtEmpty.setVisibility(View.VISIBLE);
+        } else {
+            txtEmpty.setVisibility(View.GONE);
+        }
+
+        for (int i = 0; i < garments.size(); i++) {
+            final Garment garment = garments.get(i);
+
+            // Create one row from item_garment.xml
+            View row = getLayoutInflater().inflate(R.layout.item_garment, garmentList, false);
+            TextView txtName = row.findViewById(R.id.txtName);
+            TextView txtInfo = row.findViewById(R.id.txtInfo);
+            TextView txtWash = row.findViewById(R.id.txtWash);
+            ImageView imgGarment = row.findViewById(R.id.imgGarment);
+
+            txtName.setText(garment.getName());
+            txtInfo.setText(garment.getType() + " · " + garment.getMaterial());
+            if (garment.isDelicate()) {
+                txtWash.setText("⚠ Delicate · " + garment.getWashMethod());
+            } else {
+                txtWash.setText(garment.getWashMethod());
+            }
+            showPhoto(imgGarment, garment);
+
+            // Tap a row to open its Care Details, sending the garment id with the intent
+            row.setOnClickListener(new View.OnClickListener() {
+                @Override
+                public void onClick(View v) {
+                    Intent intent = new Intent(GarmentActivity.this, CareDetailsActivity.class);
+                    intent.putExtra(EXTRA_GARMENT_ID, garment.getId());
+                    startActivity(intent);
+                }
+            });
+
+            garmentList.addView(row);
+        }
+    }
+
+    /** Shows the garment photo, or a colour box if there is no photo. Also used by CareDetailsActivity. */
+    public static void showPhoto(ImageView imageView, Garment garment) {
+        String path = garment.getImagePath();
+        if (path != null && !path.isEmpty()) {
+            BitmapFactory.Options options = new BitmapFactory.Options();
+            options.inSampleSize = 4;   // load a smaller copy so big photos don't use too much memory
+            Bitmap bitmap = BitmapFactory.decodeFile(path, options);
+            if (bitmap != null) {
+                imageView.setImageBitmap(bitmap);
+                return;
+            }
+        }
+        imageView.setImageBitmap(null);
+        imageView.setBackgroundResource(garment.getColorRes());
+    }
+}

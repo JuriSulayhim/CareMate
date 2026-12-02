@@ -1,0 +1,13 @@
+<?xml version="1.0" encoding="utf-8"?>
+<!-- Lecture 2: options menu resource -->
+<menu xmlns:android="http://schemas.android.com/apk/res/android">
+    <item
+        android:id="@+id/option_my_clothes"
+        android:title="@string/menu_my_clothes" />
+    <item
+        android:id="@+id/option_nearby"
+        android:title="@string/menu_nearby" />
+    <item
+        android:id="@+id/option_care_guide"
+        android:title="@string/menu_care_guide" />
+</menu>
