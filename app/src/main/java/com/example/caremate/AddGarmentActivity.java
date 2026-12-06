@@ -17,18 +17,24 @@ import java.io.File;
 import java.io.FileOutputStream;
 import java.io.InputStream;
 
-/** Screen 3 - Add / Edit Clothing (FR1, FR2, FR3) */
+/**
+ * This screen is used to add a new garment or edit an old one.
+ * If an id comes with the intent it is edit mode otherwise it is add mode.
+ * It covers FR1 FR2 and FR3.
+ */
 public class AddGarmentActivity extends AppCompatActivity {
 
+    // request code for the gallery
     private static final int PICK_PHOTO = 1;
 
     private DatabaseHelper dbHelper;
+    // views from the layout
     private EditText editName, editType, editMaterial, editEmbellishment;
     private EditText editWash, editTemperature, editSpecialCare;
     private ImageView imgPhoto;
 
-    private int garmentId = -1;       // -1 = adding a new garment, otherwise editing
-    private String imagePath = "";
+    private int garmentId = -1;       // -1 means a new garment
+    private String imagePath = "";   // saved photo path
 
     @Override
     protected void onCreate(Bundle savedInstanceState) {
@@ -40,6 +46,7 @@ public class AddGarmentActivity extends AppCompatActivity {
             getSupportActionBar().setDisplayHomeAsUpEnabled(true);
         }
 
+        // link the fields with the layout
         dbHelper = new DatabaseHelper(this);
         editName = findViewById(R.id.editName);
         editType = findViewById(R.id.editType);
@@ -54,7 +61,7 @@ public class AddGarmentActivity extends AppCompatActivity {
         Button btnSuggest = findViewById(R.id.btnSuggest);
         Button btnSave = findViewById(R.id.btnSave);
 
-        // Lecture 6: get the garment id sent from Care Details (only when editing)
+        // if we came from Care Details we get the id of the garment to edit
         Intent intent = getIntent();
         garmentId = intent.getIntExtra(GarmentActivity.EXTRA_GARMENT_ID, -1);
         if (garmentId != -1) {
@@ -62,6 +69,7 @@ public class AddGarmentActivity extends AppCompatActivity {
             fillForm(dbHelper.getGarment(garmentId));
         }
 
+        // what each button does
         btnPhoto.setOnClickListener(new View.OnClickListener() {
             @Override
             public void onClick(View v) {
@@ -84,6 +92,7 @@ public class AddGarmentActivity extends AppCompatActivity {
         });
     }
 
+    /** Puts the saved garment data in the form */
     private void fillForm(Garment garment) {
         if (garment == null) {
             return;
@@ -99,7 +108,7 @@ public class AddGarmentActivity extends AppCompatActivity {
         GarmentActivity.showPhoto(imgPhoto, garment);
     }
 
-    /** FR3: read the care guide for this material from the database and fill the care fields */
+    /** FR3: gets the care for this material from the database and fills the care fields */
     private void suggestCare() {
         String material = editMaterial.getText().toString().trim();
         String embellishment = editEmbellishment.getText().toString().trim();
@@ -108,10 +117,12 @@ public class AddGarmentActivity extends AppCompatActivity {
             return;
         }
 
+        // default values if the material is not in the database
         String wash = "Hand wash";
         String temperature = "30°C";
         String special = "Check the care label before washing.";
 
+        // get the care for the material from the database
         CareGuide care = dbHelper.getCareGuide(material);
         if (care != null) {
             wash = care.getWashMethod();
@@ -119,7 +130,7 @@ public class AddGarmentActivity extends AppCompatActivity {
             special = care.getSpecialCare();
         }
 
-        // Embellishments (embroidery, beads, sequins) need gentle hand washing
+        // embellished clothes should be hand washed
         if (!embellishment.isEmpty() && !embellishment.equalsIgnoreCase("None")) {
             if (!wash.equals("Dry clean")) {
                 wash = "Hand wash";
@@ -134,7 +145,9 @@ public class AddGarmentActivity extends AppCompatActivity {
         Toast.makeText(this, R.string.care_suggested, Toast.LENGTH_SHORT).show();
     }
 
+    /** Checks the form then saves the garment */
     private void saveGarment() {
+        // the name must not be empty
         String name = editName.getText().toString().trim();
         if (name.isEmpty()) {
             editName.setError(getString(R.string.name_required));
@@ -143,15 +156,17 @@ public class AddGarmentActivity extends AppCompatActivity {
 
         String type = editType.getText().toString().trim();
         if (type.isEmpty()) {
-            // Lecture 4: read the default type from the string-array resource
+            // use the first type in the list if the user left it empty
             String[] types = getResources().getStringArray(R.array.garment_types);
             type = types[0];
         }
         String embellishment = editEmbellishment.getText().toString().trim();
+        // if there is no embellishment write None
         if (embellishment.isEmpty()) {
             embellishment = "None";
         }
 
+        // create the garment from the form
         Garment garment = new Garment(name, type,
                 editMaterial.getText().toString().trim(),
                 embellishment,
@@ -161,12 +176,13 @@ public class AddGarmentActivity extends AppCompatActivity {
                 imagePath);
 
         if (garmentId == -1) {
-            // New garment: save it, then open its Care Details
+            // new garment so save it then open Care Details
             long newId = dbHelper.addGarment(garment);
             Intent intent = new Intent(AddGarmentActivity.this, CareDetailsActivity.class);
             intent.putExtra(GarmentActivity.EXTRA_GARMENT_ID, (int) newId);
             startActivity(intent);
         } else {
+            // editing so keep the same id
             garment.setId(garmentId);
             dbHelper.updateGarment(garment);
         }
@@ -175,22 +191,25 @@ public class AddGarmentActivity extends AppCompatActivity {
         finish();   // close this screen and go back
     }
 
-    // ------------------------------------------------------------------ optional photo
+    // photo part
 
-    /** Lecture 6: ACTION_PICK lets the user pick a photo from the gallery */
+    /** Opens the gallery to choose a photo */
     private void pickPhoto() {
         Intent intent = new Intent(Intent.ACTION_PICK, MediaStore.Images.Media.EXTERNAL_CONTENT_URI);
         try {
             startActivityForResult(intent, PICK_PHOTO);
         } catch (ActivityNotFoundException e) {
+            // no gallery app found
             Toast.makeText(this, R.string.no_app, Toast.LENGTH_SHORT).show();
         }
     }
 
+    /** Runs when the user comes back from the gallery */
     @Override
     protected void onActivityResult(int requestCode, int resultCode, Intent data) {
         super.onActivityResult(requestCode, resultCode, data);
         if (requestCode == PICK_PHOTO && resultCode == RESULT_OK && data != null) {
+            // copy the photo to the app then show it
             Uri photoUri = data.getData();
             String path = copyPhotoToAppFolder(photoUri);
             if (path == null) {
@@ -198,6 +217,7 @@ public class AddGarmentActivity extends AppCompatActivity {
                 return;
             }
             imagePath = path;
+            // temporary garment just to show the photo
             Garment preview = new Garment();
             preview.setType(editType.getText().toString());
             preview.setImagePath(imagePath);
@@ -205,15 +225,14 @@ public class AddGarmentActivity extends AppCompatActivity {
         }
     }
 
-    /**
-     * Lecture 8 (files): copy the picked photo into the app's own folder (getFilesDir()),
-     * so the app can still open it later. Returns the file path, or null if it failed.
-     */
+    /** Copies the photo into the app folder so it is still there later and returns its path or null if it fails */
     private String copyPhotoToAppFolder(Uri photoUri) {
         try {
             File file = new File(getFilesDir(), "garment_" + System.currentTimeMillis() + ".jpg");
+            // open the chosen photo and create the new file
             InputStream in = getContentResolver().openInputStream(photoUri);
             FileOutputStream out = new FileOutputStream(file);
+            // copy it piece by piece
             byte[] buffer = new byte[4096];
             int length;
             while ((length = in.read(buffer)) > 0) {
