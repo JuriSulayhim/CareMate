@@ -29,7 +29,7 @@
     <string name="menu_care_guide">Care Guide</string>
 
     <!-- Screen 2: My Clothes -->
-    <string name="add_clothing">+ Add Clothing</string>
+    <string name="add_clothing"> Add Clothing</string>
     <string name="no_clothes">You have no clothes yet. Tap Add Clothing.</string>
 
     <!-- Screen 3: Add Clothing -->

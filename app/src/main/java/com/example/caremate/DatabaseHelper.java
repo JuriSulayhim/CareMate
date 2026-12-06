@@ -15,7 +15,7 @@ import java.util.ArrayList;
 public class DatabaseHelper extends SQLiteOpenHelper {
 
     private static final String DB_NAME = "CareMateDB";
-    private static final int DB_VERSION = 1;
+    private static final int DB_VERSION = 2;
 
     // Garment table
     public static final String TABLE_GARMENT = "garment";
@@ -124,7 +124,7 @@ public class DatabaseHelper extends SQLiteOpenHelper {
                 "Turn inside out to protect the embroidery. Use a mild detergent. Dry flat in the shade.", ""));
         insertGarment(db, new Garment("Pink Dress", "Clothes", "Cotton", "None", "Machine (gentle)", "40°C",
                 "Wash with similar colours. Tumble dry low or hang to dry.", ""));
-        insertGarment(db, new Garment("Silk Scarf", "Scarf", "Silk", "None", "Dry clean", "Cold",
+        insertGarment(db, new Garment("Silk Scarf", "Scarf", "Silk", "None", "Dry clean", "Not needed",
                 "Dry clean only. Keep on a padded hanger away from sunlight.", ""));
 
         // Sample laundries near IAU (replace with real laundries, phone numbers and addresses)

@@ -102,8 +102,12 @@ public class MainActivity extends AppCompatActivity {
                 break;
             }
         }
-        txtReminder.setText("Your " + reminder.getName() + " needs: " + reminder.getWashMethod()
-                + " at " + reminder.getTemperature());
+        // Dry cleaning has no temperature, so only show the temperature for washing
+        String text = "Your " + reminder.getName() + " needs: " + reminder.getWashMethod();
+        if (!reminder.getWashMethod().equalsIgnoreCase("Dry clean")) {
+            text = text + " at " + reminder.getTemperature();
+        }
+        txtReminder.setText(text);
     }
 
     // Lecture 2: options menu in the app bar

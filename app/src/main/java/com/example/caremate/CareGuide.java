@@ -16,6 +16,10 @@ public class CareGuide {
 
     /** "30°C" or "Cold" */
     public String getTemperatureText() {
+        // Dry cleaning uses no water, so temperature does not apply
+        if (washMethod != null && washMethod.equalsIgnoreCase("Dry clean")) {
+            return "Not needed";
+        }
         if (temperature == 0) {
             return "Cold";
         }
