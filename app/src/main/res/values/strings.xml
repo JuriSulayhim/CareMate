@@ -1,6 +1,6 @@
 <?xml version="1.0" encoding="utf-8"?>
 <resources>
-    <string name="app_name">CareMate</string>
+    <string name="app_name">AbayaCare</string>
 
     <!-- Activity titles (shown in the app bar) -->
     <string name="title_my_clothes">My Clothes</string>
@@ -10,6 +10,7 @@
     <string name="title_nearby">Nearby Laundries</string>
     <string name="title_laundry_details">Laundry Details</string>
     <string name="title_care_guide">Care Guide</string>
+    <string name="title_map">Laundry Map</string>
 
     <!-- Screen 1: Home -->
     <string name="welcome">Welcome</string>
@@ -79,6 +80,9 @@
     <string name="airplane_on">Airplane mode is ON. The map needs an internet connection.</string>
     <string name="airplane_off">Airplane mode is OFF</string>
 
+    <!-- Laundry Map -->
+    <string name="map_hint">Tap a pin to see the laundry, then tap its name to open the details.</string>
+
     <!-- Screen 6: Laundry Details -->
     <string name="services">Services</string>
     <string name="call">Call</string>
@@ -88,7 +92,7 @@
 
     <!-- Care Guide -->
     <string name="care_guide_intro">How to wash each fabric. Tap Suggest care when adding clothes to use this guide.</string>
-    <string name="col_material">Material</string>
+    <string name="col_material">Fabric / Detail</string>
     <string name="col_wash">Wash</string>
     <string name="col_temp">Temp</string>
     <string name="col_care">Special care</string>

@@ -33,7 +33,12 @@ public class CareGuideActivity extends AppCompatActivity {
             if (i % 2 == 0) {
                 row.setBackgroundResource(R.color.white);
             }
-            row.addView(makeCell(care.getMaterial()));
+            // Embellishment rows have material "Any", so show the embellishment name instead
+            if (care.getMaterial().equals("Any")) {
+                row.addView(makeCell(care.getEmbellishment()));
+            } else {
+                row.addView(makeCell(care.getMaterial()));
+            }
             row.addView(makeCell(care.getWashMethod()));
             row.addView(makeCell(care.getTemperatureText()));
             row.addView(makeCell(care.getSpecialCare()));

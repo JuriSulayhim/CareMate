@@ -52,7 +52,12 @@ public class LaundryDetailsActivity extends AppCompatActivity implements OnMapRe
         Button btnDirections = findViewById(R.id.btnDirections);
 
         txtName.setText(laundry.getName());
-        txtRating.setText("★ " + laundry.getRating() + " rating   ·   " + distance + " from IAU");
+        // The distance is sent from Nearby Laundries, but not from the map
+        if (distance != null) {
+            txtRating.setText("★ " + laundry.getRating() + " rating   ·   " + distance + " away");
+        } else {
+            txtRating.setText("★ " + laundry.getRating() + " rating");
+        }
         txtAddress.setText(laundry.getAddress());
 
         String services = "";
