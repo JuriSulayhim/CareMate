@@ -119,13 +119,19 @@ public class AddGarmentActivity extends AppCompatActivity {
             special = care.getSpecialCare();
         }
 
-        // Embellishments (embroidery, beads, sequins) need gentle hand washing
+        // Embellishments (embroidery, beads, sequins): read their care guide too
         if (!embellishment.isEmpty() && !embellishment.equalsIgnoreCase("None")) {
-            if (!wash.equals("Dry clean")) {
-                wash = "Hand wash";
+            CareGuide extra = dbHelper.getEmbellishmentCare(embellishment);
+            if (extra != null) {
+                if (!wash.equals("Dry clean")) {
+                    wash = extra.getWashMethod();
+                    // use the colder of the two temperatures
+                    if (care == null || extra.getTemperature() < care.getTemperature()) {
+                        temperature = extra.getTemperatureText();
+                    }
+                }
+                special = extra.getSpecialCare() + " " + special;
             }
-            special = "Turn inside out to protect the " + embellishment.toLowerCase()
-                    + ". Do not iron directly on it. " + special;
         }
 
         editWash.setText(wash);

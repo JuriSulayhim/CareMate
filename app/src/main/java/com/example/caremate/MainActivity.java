@@ -1,14 +1,12 @@
 package com.example.caremate;
 
 import android.content.Intent;
-import android.net.Uri;
 import android.os.Bundle;
 import android.view.Menu;
 import android.view.MenuItem;
 import android.view.View;
 import android.widget.Button;
 import android.widget.TextView;
-import android.widget.Toast;
 
 import androidx.appcompat.app.AppCompatActivity;
 
@@ -60,17 +58,12 @@ public class MainActivity extends AppCompatActivity {
             }
         });
 
-        // Lecture 6 + 12-13: implicit intent opens the Google Maps app to search for laundries nearby
+        // Lecture 12-13: MapActivity shows all laundries on a Google Map
         btnNearby.setOnClickListener(new View.OnClickListener() {
             @Override
             public void onClick(View v) {
-                Uri uri = Uri.parse("geo:0,0?q=laundry");
-                Intent intent = new Intent(Intent.ACTION_VIEW, uri);
-                if (intent.resolveActivity(getPackageManager()) != null) {
-                    startActivity(intent);
-                } else {
-                    Toast.makeText(MainActivity.this, R.string.no_app, Toast.LENGTH_SHORT).show();
-                }
+                Intent intent = new Intent(MainActivity.this, MapActivity.class);
+                startActivity(intent);
             }
         });
     }

@@ -5,6 +5,7 @@ import android.content.Intent;
 import android.content.IntentFilter;
 import android.content.pm.PackageManager;
 import android.location.Location;
+import android.location.LocationManager;
 import android.os.AsyncTask;
 import android.os.Bundle;
 import android.view.View;
@@ -36,8 +37,12 @@ public class LaundryActivity extends AppCompatActivity implements OnMapReadyCall
 
     private static final int LOCATION_REQUEST = 1;
 
-    // IAU campus (Lecture 12-13). Distances are measured from here.
+    // IAU campus (Lecture 12-13). Used when the user's location is not known.
     private static final LatLng IAU = new LatLng(26.3564625, 50.1774613);
+
+    // FR5: the user's current location (starts as IAU until the phone gives a location)
+    private double userLat = IAU.latitude;
+    private double userLng = IAU.longitude;
 
     private DatabaseHelper dbHelper;
     private GoogleMap mMap;
@@ -60,6 +65,9 @@ public class LaundryActivity extends AppCompatActivity implements OnMapReadyCall
         laundryList = findViewById(R.id.laundryList);
         txtStatus = findViewById(R.id.txtStatus);
         airplaneReceiver = new AirplaneModeReceiver();
+
+        // FR5: read the user's location if the permission was already given
+        readUserLocation();
 
         // Filter sent from Care Details (can be null)
         selectedService = getIntent().getStringExtra(EXTRA_SERVICE);
@@ -93,7 +101,7 @@ public class LaundryActivity extends AppCompatActivity implements OnMapReadyCall
         mMap = googleMap;
         mMap.addMarker(new MarkerOptions().position(IAU).title("IAU Campus")
                 .icon(BitmapDescriptorFactory.defaultMarker(BitmapDescriptorFactory.HUE_AZURE)));
-        mMap.moveCamera(CameraUpdateFactory.newLatLngZoom(IAU, 13));
+        mMap.moveCamera(CameraUpdateFactory.newLatLngZoom(new LatLng(userLat, userLng), 13));
         enableMyLocation();
 
         // Load the laundries from the database in the background (Lecture 14-15)
@@ -122,6 +130,36 @@ public class LaundryActivity extends AppCompatActivity implements OnMapReadyCall
         if (requestCode == LOCATION_REQUEST && grantResults.length > 0
                 && grantResults[0] == PackageManager.PERMISSION_GRANTED && mMap != null) {
             enableMyLocation();
+            // Now we can use the real location: measure the distances again
+            readUserLocation();
+            mMap.moveCamera(CameraUpdateFactory.newLatLngZoom(new LatLng(userLat, userLng), 13));
+            new LoadLaundriesTask().execute(selectedService);
+        }
+    }
+
+    /** FR5: gets the phone's last known location. If there is none, IAU is used. */
+    private void readUserLocation() {
+        if (ContextCompat.checkSelfPermission(this, Manifest.permission.ACCESS_FINE_LOCATION)
+                != PackageManager.PERMISSION_GRANTED
+                && ContextCompat.checkSelfPermission(this, Manifest.permission.ACCESS_COARSE_LOCATION)
+                != PackageManager.PERMISSION_GRANTED) {
+            return;
+        }
+        LocationManager locationManager = (LocationManager) getSystemService(LOCATION_SERVICE);
+        Location best = null;
+        try {
+            for (String provider : locationManager.getProviders(true)) {
+                Location location = locationManager.getLastKnownLocation(provider);
+                if (location != null && (best == null || location.getAccuracy() < best.getAccuracy())) {
+                    best = location;
+                }
+            }
+        } catch (SecurityException e) {
+            e.printStackTrace();
+        }
+        if (best != null) {
+            userLat = best.getLatitude();
+            userLng = best.getLongitude();
         }
     }
 
@@ -157,7 +195,7 @@ public class LaundryActivity extends AppCompatActivity implements OnMapReadyCall
             float[] result = new float[1];
             for (int i = 0; i < laundries.size(); i++) {
                 Laundry laundry = laundries.get(i);
-                Location.distanceBetween(IAU.latitude, IAU.longitude,
+                Location.distanceBetween(userLat, userLng,
                         laundry.getLatitude(), laundry.getLongitude(), result);
                 laundry.setDistanceKm(result[0] / 1000.0);
             }

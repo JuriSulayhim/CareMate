@@ -15,7 +15,8 @@ import java.util.ArrayList;
 public class DatabaseHelper extends SQLiteOpenHelper {
 
     private static final String DB_NAME = "CareMateDB";
-    private static final int DB_VERSION = 2;
+    // Version 3: embellishment rows added to the care guide (onUpgrade re-creates the tables)
+    private static final int DB_VERSION = 3;
 
     // Garment table
     public static final String TABLE_GARMENT = "garment";
@@ -119,6 +120,11 @@ public class DatabaseHelper extends SQLiteOpenHelper {
         insertCare(db, "Cotton", "Machine (gentle)", 40, "Wash with similar colours. Tumble dry low or hang to dry.");
         insertCare(db, "Linen", "Machine (gentle)", 30, "Iron while still a little damp.");
 
+        // Care guide for embellishments (FR4). These rows are for any material.
+        insertEmbellishmentCare(db, "Embroidery", "Hand wash", 30, "Turn inside out to protect the embroidery. Do not iron directly on it.");
+        insertEmbellishmentCare(db, "Beads", "Hand wash", 0, "Hand wash only and never tumble dry, beads can come loose.");
+        insertEmbellishmentCare(db, "Sequins", "Hand wash", 0, "Turn inside out. Do not iron directly on sequins.");
+
         // Sample clothes
         insertGarment(db, new Garment("Black Abaya", "Abaya", "Silk blend", "Embroidery", "Hand wash", "30°C",
                 "Turn inside out to protect the embroidery. Use a mild detergent. Dry flat in the shade.", ""));
@@ -141,6 +147,17 @@ public class DatabaseHelper extends SQLiteOpenHelper {
         values.put(COL_CARE_TEMP, temp);
         values.put(COL_CARE_SPECIAL, special);
         values.put(COL_CARE_EMBELLISHMENT, "Any");
+        db.insert(TABLE_CARE, null, values);
+    }
+
+    private void insertEmbellishmentCare(SQLiteDatabase db, String embellishment, String wash, int temp, String special) {
+        ContentValues values = new ContentValues();
+        values.put(COL_CARE_TYPE, "Any");
+        values.put(COL_CARE_MATERIAL, "Any");
+        values.put(COL_CARE_WASH, wash);
+        values.put(COL_CARE_TEMP, temp);
+        values.put(COL_CARE_SPECIAL, special);
+        values.put(COL_CARE_EMBELLISHMENT, embellishment);
         db.insert(TABLE_CARE, null, values);
     }
 
@@ -328,6 +345,19 @@ public class DatabaseHelper extends SQLiteOpenHelper {
         SQLiteDatabase db = this.getReadableDatabase();
         Cursor cursor = db.rawQuery("SELECT * FROM " + TABLE_CARE +
                 " WHERE " + COL_CARE_MATERIAL + " = ? COLLATE NOCASE", new String[]{material});
+        if (cursor.moveToFirst()) {
+            care = readCare(cursor);
+        }
+        cursor.close();
+        return care;
+    }
+
+    /** Finds the care guide for an embellishment such as Beads (not case sensitive), or null */
+    public CareGuide getEmbellishmentCare(String embellishment) {
+        CareGuide care = null;
+        SQLiteDatabase db = this.getReadableDatabase();
+        Cursor cursor = db.rawQuery("SELECT * FROM " + TABLE_CARE +
+                " WHERE " + COL_CARE_EMBELLISHMENT + " = ? COLLATE NOCASE", new String[]{embellishment});
         if (cursor.moveToFirst()) {
             care = readCare(cursor);
         }
