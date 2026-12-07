@@ -5,11 +5,7 @@ import android.content.Context;
 import android.content.Intent;
 import android.widget.Toast;
 
-/**
- * Lecture 10-11: Broadcast Receiver.
- * Registered dynamically in LaundryActivity (onResume / onPause).
- * The map needs the internet, so we tell the user when airplane mode changes.
- */
+
 public class AirplaneModeReceiver extends BroadcastReceiver {
 
     @Override

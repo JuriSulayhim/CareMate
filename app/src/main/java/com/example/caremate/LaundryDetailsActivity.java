@@ -32,7 +32,7 @@ public class LaundryDetailsActivity extends AppCompatActivity implements OnMapRe
             getSupportActionBar().setDisplayHomeAsUpEnabled(true);
         }
 
-        // Lecture 6: get the data sent from Nearby Laundries
+        // get the data sent from Nearby Laundries
         Intent intent = getIntent();
         int laundryId = intent.getIntExtra(LaundryActivity.EXTRA_LAUNDRY_ID, -1);
         String distance = intent.getStringExtra(LaundryActivity.EXTRA_DISTANCE);
@@ -73,7 +73,7 @@ public class LaundryDetailsActivity extends AppCompatActivity implements OnMapRe
                 (SupportMapFragment) getSupportFragmentManager().findFragmentById(R.id.map);
         mapFragment.getMapAsync(this);
 
-        // Lecture 6: implicit intent - open the dialer with the number filled in
+        // implicit intent - open the dialer with the number filled in
         btnCall.setOnClickListener(new View.OnClickListener() {
             @Override
             public void onClick(View v) {
@@ -91,7 +91,7 @@ public class LaundryDetailsActivity extends AppCompatActivity implements OnMapRe
             }
         });
 
-        // Lecture 6 + 12-13: implicit intent - Google Maps directions (no API key needed)
+        // implicit intent - Google Maps directions (no API key needed)
         btnDirections.setOnClickListener(new View.OnClickListener() {
             @Override
             public void onClick(View v) {

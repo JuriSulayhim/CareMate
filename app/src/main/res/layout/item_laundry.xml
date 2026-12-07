@@ -20,24 +20,33 @@
         android:src="@drawable/ic_pin"
         android:tint="@color/primary" />
 
+    <!-- Distance on the right (declared first so the name can stop before it) -->
+    <TextView
+        android:id="@+id/txtDistance"
+        android:layout_width="wrap_content"
+        android:layout_height="wrap_content"
+        android:layout_alignParentTop="true"
+        android:layout_alignParentEnd="true"
+        android:layout_marginTop="2dp"
+        android:maxLines="1"
+        android:textColor="@color/text_dark"
+        android:textSize="14sp"
+        android:textStyle="bold" />
+
+    <!-- Name: between the pin and the distance, wraps to a new line if it is long.
+         textDirection/textAlignment keep Arabic + English names lined up on the left. -->
     <TextView
         android:id="@+id/txtName"
         android:layout_width="wrap_content"
         android:layout_height="wrap_content"
         android:layout_marginStart="14dp"
+        android:layout_marginEnd="10dp"
+        android:layout_toStartOf="@id/txtDistance"
         android:layout_toEndOf="@id/imgPin"
+        android:textAlignment="viewStart"
+        android:textDirection="locale"
         android:textColor="@color/text_dark"
         android:textSize="17sp"
-        android:textStyle="bold" />
-
-    <TextView
-        android:id="@+id/txtDistance"
-        android:layout_width="wrap_content"
-        android:layout_height="wrap_content"
-        android:layout_alignTop="@id/txtName"
-        android:layout_alignParentEnd="true"
-        android:textColor="@color/text_dark"
-        android:textSize="14sp"
         android:textStyle="bold" />
 
     <TextView
@@ -57,6 +66,7 @@
         android:layout_height="wrap_content"
         android:layout_below="@id/txtRating"
         android:layout_alignStart="@id/txtName"
+        android:layout_alignParentEnd="true"
         android:layout_marginTop="3dp"
         android:textColor="@color/green"
         android:textSize="13sp"
