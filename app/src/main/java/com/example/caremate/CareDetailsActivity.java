@@ -12,11 +12,9 @@ import androidx.appcompat.app.AppCompatActivity;
 
 /** Screen 4 - Care Details (FR1: view, edit, delete. FR3: care recommendations) */
 public class CareDetailsActivity extends AppCompatActivity {
-
     private DatabaseHelper dbHelper;
     private int garmentId;
     private Garment garment;
-
     private ImageView imgGarment;
     private TextView txtName, txtMaterial, txtDelicate, txtWash, txtTemperature;
     private TextView txtEmbellishment, txtSpecialCare;
@@ -26,14 +24,14 @@ public class CareDetailsActivity extends AppCompatActivity {
         super.onCreate(savedInstanceState);
         setContentView(R.layout.activity_care_details);
 
-        // Show the back arrow (←) in the app bar
+        // Show the back arrow (←) in the app bar - new
         if (getSupportActionBar() != null) {
             getSupportActionBar().setDisplayHomeAsUpEnabled(true);
         }
 
         dbHelper = new DatabaseHelper(this);
 
-        // Lecture 6: read the garment id that was sent with the intent
+        // read the garment id that was sent with the intent
         garmentId = getIntent().getIntExtra(GarmentActivity.EXTRA_GARMENT_ID, -1);
 
         imgGarment = findViewById(R.id.imgGarment);
@@ -78,7 +76,7 @@ public class CareDetailsActivity extends AppCompatActivity {
         });
     }
 
-    // Lecture 5: reload in onResume so changes made in Edit are shown when we come back
+    // reload in onResume so changes made in Edit are shown when we come back
     @Override
     protected void onResume() {
         super.onResume();

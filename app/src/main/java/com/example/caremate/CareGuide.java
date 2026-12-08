@@ -2,12 +2,11 @@ package com.example.caremate;
 
 /** Represents care recommendations for a fabric (CareGuide table). */
 public class CareGuide {
-
     private int id;
     private String garmentType;
     private String material;
     private String washMethod;
-    private int temperature;        // 0 means cold water
+    private int temperature;
     private String specialCare;
     private String embellishment;
 

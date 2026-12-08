@@ -26,7 +26,7 @@ public class CareGuideActivity extends AppCompatActivity {
         DatabaseHelper dbHelper = new DatabaseHelper(this);
         ArrayList<CareGuide> guides = dbHelper.getAllCareGuides();
 
-        // Lecture 2 + 5: create the rows in Java (programmatic approach)
+        // create the rows in Java (programmatic approach)
         for (int i = 0; i < guides.size(); i++) {
             CareGuide care = guides.get(i);
             TableRow row = new TableRow(this);
