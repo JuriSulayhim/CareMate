@@ -9,14 +9,15 @@ import android.database.sqlite.SQLiteOpenHelper;
 import java.util.ArrayList;
 
 /**
- * Lecture 8: creates and manages the SQLite database.
+ * creates and manages the SQLite database.
  * Tables: garment, laundry, care_guide (same as the project report).
  */
 public class DatabaseHelper extends SQLiteOpenHelper {
 
     private static final String DB_NAME = "CareMateDB";
-    // Version 3: embellishment rows added to the care guide (onUpgrade re-creates the tables)
-    private static final int DB_VERSION = 3;
+    // Version 3: embellishment rows added to the care guide
+    // Version 4: real laundries in Dammam and Khobar (onUpgrade re-creates the tables)
+    private static final int DB_VERSION = 5;
 
     // Garment table
     public static final String TABLE_GARMENT = "garment";
@@ -133,10 +134,25 @@ public class DatabaseHelper extends SQLiteOpenHelper {
         insertGarment(db, new Garment("Silk Scarf", "Scarf", "Silk", "None", "Dry clean", "Not needed",
                 "Dry clean only. Keep on a padded hanger away from sunlight.", ""));
 
-        // Sample laundries near IAU (replace with real laundries, phone numbers and addresses)
-        insertLaundry(db, "Laundry A", 26.3620, 50.1830, 1, 0, 1, 1, 4.8, "", "[LAUNDRY ADDRESS]");
-        insertLaundry(db, "Laundry B", 26.3450, 50.1700, 0, 1, 1, 0, 4.5, "", "[LAUNDRY ADDRESS]");
-        insertLaundry(db, "Laundry C", 26.3700, 50.1650, 1, 1, 0, 1, 4.2, "", "[LAUNDRY ADDRESS]");
+        //Laundry List
+        insertLaundry(db, "Jeeves - London's Finest Dry Cleaners", 26.3821, 50.0984, 1, 1, 1, 1, 3.5, "+966599904499",
+                "Ali bin Abi Talib St, Al Shifa, Dammam 32236");
+        insertLaundry(db, "Ada Eco Laundries & Restoration - مغاسل أداء ايكو", 26.3644, 50.0928, 1, 1, 1, 1, 3.4, "+966534606007",
+                "EAPB5358, Ash Shulah, Dammam 34261");
+        // hand wash and embellishment care not confirmed -> 0
+        insertLaundry(db, "مغسلة وي كير الشعلة (We Care Laundry)", 26.3688, 50.0915, 0, 1, 1, 0, 4.4, "+966543226130",
+                "Zuhair Bin Al Qais St, Ash Shulah, Dammam 34261");
+        // hand wash not confirmed -> 0
+        insertLaundry(db, "مغاسل النظافة الكبرى للملابس MEGA CLEAN", 26.4007, 50.0983, 0, 1, 1, 1, 4.4, "+966504438166",
+                "C32X+78X, Al Jamiyin, Dammam 32254");
+        // embellishment care not confirmed -> 0
+        insertLaundry(db, "Lavndry", 26.3501, 50.1948, 1, 1, 1, 0, 3.8, "+966505574440",
+                "952V+2WW, Al Rakah Al Janubiyah, Al Khobar 34226");
+
+        // no phone number listed -> "" (the Call button shows "No phone number")
+        // no service confirmed -> all 0 (it only appears under the "All" filter)
+        insertLaundry(db, "Awal Modern Laundry", 26.3455, 50.0992, 0, 0, 0, 0, 2.2, "",
+                "83WX+5MX, Dammam 34262");
     }
 
     private void insertCare(SQLiteDatabase db, String material, String wash, int temp, String special) {

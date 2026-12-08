@@ -1,11 +1,8 @@
 package com.example.caremate;
 
-import android.Manifest;
 import android.content.Intent;
 import android.content.IntentFilter;
-import android.content.pm.PackageManager;
 import android.location.Location;
-import android.location.LocationManager;
 import android.os.AsyncTask;
 import android.os.Bundle;
 import android.view.View;
@@ -13,10 +10,7 @@ import android.widget.Button;
 import android.widget.LinearLayout;
 import android.widget.TextView;
 
-import androidx.annotation.NonNull;
 import androidx.appcompat.app.AppCompatActivity;
-import androidx.core.app.ActivityCompat;
-import androidx.core.content.ContextCompat;
 
 import com.google.android.gms.maps.CameraUpdateFactory;
 import com.google.android.gms.maps.GoogleMap;
@@ -27,6 +21,8 @@ import com.google.android.gms.maps.model.LatLng;
 import com.google.android.gms.maps.model.MarkerOptions;
 
 import java.util.ArrayList;
+import java.util.Collections;
+import java.util.Comparator;
 
 /** Screen 5 - Nearby Laundries (FR5 find, FR6 filter, FR8 map) */
 public class LaundryActivity extends AppCompatActivity implements OnMapReadyCallback {
@@ -35,14 +31,9 @@ public class LaundryActivity extends AppCompatActivity implements OnMapReadyCall
     public static final String EXTRA_LAUNDRY_ID = "laundry_id";
     public static final String EXTRA_DISTANCE = "distance";
 
-    private static final int LOCATION_REQUEST = 1;
-
-    // IAU campus (Lecture 12-13). Used when the user's location is not known.
-    private static final LatLng IAU = new LatLng(26.3564625, 50.1774613);
-
-    // FR5: the user's current location (starts as IAU until the phone gives a location)
-    private double userLat = IAU.latitude;
-    private double userLng = IAU.longitude;
+    // FR5: the user's current location. It is shown as a pin on the map,
+    // and the distance to every laundry is measured from here.
+    private static final LatLng CURRENT_LOCATION = new LatLng(26.3564625, 50.1774613);
 
     private DatabaseHelper dbHelper;
     private GoogleMap mMap;
@@ -50,6 +41,10 @@ public class LaundryActivity extends AppCompatActivity implements OnMapReadyCall
     private TextView txtStatus;
     private String selectedService;     // null = show all laundries
     private AirplaneModeReceiver airplaneReceiver;
+
+    // The 5 filter buttons, used to show which one is selected
+    private int[] filterIds = {R.id.btnAll, R.id.btnHandWash, R.id.btnDryClean,
+            R.id.btnDelicate, R.id.btnEmbellishment};
 
     @Override
     protected void onCreate(Bundle savedInstanceState) {
@@ -66,13 +61,10 @@ public class LaundryActivity extends AppCompatActivity implements OnMapReadyCall
         txtStatus = findViewById(R.id.txtStatus);
         airplaneReceiver = new AirplaneModeReceiver();
 
-        // FR5: read the user's location if the permission was already given
-        readUserLocation();
-
         // Filter sent from Care Details (can be null)
         selectedService = getIntent().getStringExtra(EXTRA_SERVICE);
 
-        // Lecture 12-13: get the map fragment and wait until the map is ready
+        // Get the map fragment and wait until the map is ready
         SupportMapFragment mapFragment =
                 (SupportMapFragment) getSupportFragmentManager().findFragmentById(R.id.map);
         mapFragment.getMapAsync(this);
@@ -83,6 +75,9 @@ public class LaundryActivity extends AppCompatActivity implements OnMapReadyCall
         setFilterButton(R.id.btnDryClean, DatabaseHelper.COL_DRY_CLEAN);
         setFilterButton(R.id.btnDelicate, DatabaseHelper.COL_DELICATE);
         setFilterButton(R.id.btnEmbellishment, DatabaseHelper.COL_EMBELLISHMENT_CARE);
+
+        // Colour the filter that was sent from Care Details (or "All")
+        highlightFilter(buttonForService(selectedService));
     }
 
     private void setFilterButton(int buttonId, final String service) {
@@ -91,6 +86,7 @@ public class LaundryActivity extends AppCompatActivity implements OnMapReadyCall
             @Override
             public void onClick(View v) {
                 selectedService = service;
+                highlightFilter(v.getId());
                 new LoadLaundriesTask().execute(selectedService);
             }
         });
@@ -99,71 +95,47 @@ public class LaundryActivity extends AppCompatActivity implements OnMapReadyCall
     @Override
     public void onMapReady(GoogleMap googleMap) {
         mMap = googleMap;
-        mMap.addMarker(new MarkerOptions().position(IAU).title("IAU Campus")
-                .icon(BitmapDescriptorFactory.defaultMarker(BitmapDescriptorFactory.HUE_AZURE)));
-        mMap.moveCamera(CameraUpdateFactory.newLatLngZoom(new LatLng(userLat, userLng), 13));
-        enableMyLocation();
+        mMap.moveCamera(CameraUpdateFactory.newLatLngZoom(CURRENT_LOCATION, 13));
 
-        // Load the laundries from the database in the background (Lecture 14-15)
+        // Load the laundries from the database in the background
         new LoadLaundriesTask().execute(selectedService);
     }
 
-    // ------------------------------------------------------------------ "Where am I?" (Lecture 12-13)
-
-    private void enableMyLocation() {
-        if (ContextCompat.checkSelfPermission(this, Manifest.permission.ACCESS_FINE_LOCATION)
-                == PackageManager.PERMISSION_GRANTED) {
-            mMap.setMyLocationEnabled(true);
-        } else {
-            // Ask the user for the location permission
-            ActivityCompat.requestPermissions(this,
-                    new String[]{Manifest.permission.ACCESS_FINE_LOCATION,
-                            Manifest.permission.ACCESS_COARSE_LOCATION},
-                    LOCATION_REQUEST);
-        }
+    /** Pin for the user's current location (blue, so it looks different from the laundries) */
+    private void addCurrentLocationPin() {
+        mMap.addMarker(new MarkerOptions().position(CURRENT_LOCATION).title("Current location")
+                .icon(BitmapDescriptorFactory.defaultMarker(BitmapDescriptorFactory.HUE_AZURE)));
     }
 
-    @Override
-    public void onRequestPermissionsResult(int requestCode, @NonNull String[] permissions,
-                                           @NonNull int[] grantResults) {
-        super.onRequestPermissionsResult(requestCode, permissions, grantResults);
-        if (requestCode == LOCATION_REQUEST && grantResults.length > 0
-                && grantResults[0] == PackageManager.PERMISSION_GRANTED && mMap != null) {
-            enableMyLocation();
-            // Now we can use the real location: measure the distances again
-            readUserLocation();
-            mMap.moveCamera(CameraUpdateFactory.newLatLngZoom(new LatLng(userLat, userLng), 13));
-            new LoadLaundriesTask().execute(selectedService);
-        }
-    }
-
-    /** FR5: gets the phone's last known location. If there is none, IAU is used. */
-    private void readUserLocation() {
-        if (ContextCompat.checkSelfPermission(this, Manifest.permission.ACCESS_FINE_LOCATION)
-                != PackageManager.PERMISSION_GRANTED
-                && ContextCompat.checkSelfPermission(this, Manifest.permission.ACCESS_COARSE_LOCATION)
-                != PackageManager.PERMISSION_GRANTED) {
-            return;
-        }
-        LocationManager locationManager = (LocationManager) getSystemService(LOCATION_SERVICE);
-        Location best = null;
-        try {
-            for (String provider : locationManager.getProviders(true)) {
-                Location location = locationManager.getLastKnownLocation(provider);
-                if (location != null && (best == null || location.getAccuracy() < best.getAccuracy())) {
-                    best = location;
-                }
+    /** Shows the selected filter button in plum, the others in white */
+    private void highlightFilter(int selectedId) {
+        for (int i = 0; i < filterIds.length; i++) {
+            Button button = findViewById(filterIds[i]);
+            if (filterIds[i] == selectedId) {
+                button.setBackgroundResource(R.drawable.bg_chip_selected);
+                button.setTextColor(getResources().getColor(R.color.white));
+            } else {
+                button.setBackgroundResource(R.drawable.bg_chip);
+                button.setTextColor(getResources().getColor(R.color.text_dark));
             }
-        } catch (SecurityException e) {
-            e.printStackTrace();
-        }
-        if (best != null) {
-            userLat = best.getLatitude();
-            userLng = best.getLongitude();
         }
     }
 
-    // ------------------------------------------------------------------ Broadcast receiver (Lecture 10-11)
+    /** Which filter button belongs to a service column */
+    private int buttonForService(String service) {
+        if (DatabaseHelper.COL_HAND_WASH.equals(service)) {
+            return R.id.btnHandWash;
+        } else if (DatabaseHelper.COL_DRY_CLEAN.equals(service)) {
+            return R.id.btnDryClean;
+        } else if (DatabaseHelper.COL_DELICATE.equals(service)) {
+            return R.id.btnDelicate;
+        } else if (DatabaseHelper.COL_EMBELLISHMENT_CARE.equals(service)) {
+            return R.id.btnEmbellishment;
+        }
+        return R.id.btnAll;
+    }
+
+    // ------------------------------------------------------------------ Broadcast receiver
 
     @Override
     protected void onResume() {
@@ -195,10 +167,18 @@ public class LaundryActivity extends AppCompatActivity implements OnMapReadyCall
             float[] result = new float[1];
             for (int i = 0; i < laundries.size(); i++) {
                 Laundry laundry = laundries.get(i);
-                Location.distanceBetween(userLat, userLng,
+                Location.distanceBetween(CURRENT_LOCATION.latitude, CURRENT_LOCATION.longitude,
                         laundry.getLatitude(), laundry.getLongitude(), result);
                 laundry.setDistanceKm(result[0] / 1000.0);
             }
+
+            // FR5: nearest laundry first
+            Collections.sort(laundries, new Comparator<Laundry>() {
+                @Override
+                public int compare(Laundry a, Laundry b) {
+                    return Double.compare(a.getDistanceKm(), b.getDistanceKm());
+                }
+            });
             return laundries;
         }
 
@@ -216,11 +196,10 @@ public class LaundryActivity extends AppCompatActivity implements OnMapReadyCall
             txtStatus.setText(laundries.size() + " laundries found");
         }
 
-        // Markers: clear the map, then add IAU and one marker per laundry
+        // Markers: clear the map, then add the current location and one marker per laundry
         if (mMap != null) {
             mMap.clear();
-            mMap.addMarker(new MarkerOptions().position(IAU).title("IAU Campus")
-                    .icon(BitmapDescriptorFactory.defaultMarker(BitmapDescriptorFactory.HUE_AZURE)));
+            addCurrentLocationPin();
         }
 
         for (int i = 0; i < laundries.size(); i++) {
