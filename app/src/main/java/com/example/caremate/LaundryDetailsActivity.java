@@ -50,6 +50,7 @@ public class LaundryDetailsActivity extends AppCompatActivity implements OnMapRe
         TextView txtServices = findViewById(R.id.txtServices);
         Button btnCall = findViewById(R.id.btnCall);
         Button btnDirections = findViewById(R.id.btnDirections);
+        Button btnShare = findViewById(R.id.btnShare);
 
         txtName.setText(laundry.getName());
         // The distance is sent from Nearby Laundries, but not from the map
@@ -103,6 +104,24 @@ public class LaundryDetailsActivity extends AppCompatActivity implements OnMapRe
                 } else {
                     Toast.makeText(LaundryDetailsActivity.this, R.string.no_app, Toast.LENGTH_SHORT).show();
                 }
+            }
+        });
+
+
+        // implicit intent - share the laundry's details (WhatsApp, email, ...)
+        btnShare.setOnClickListener(new View.OnClickListener() {
+            @Override
+            public void onClick(View v) {
+                String text = laundry.getName() + "\n"
+                        + laundry.getAddress() + "\n"
+                        + "★ " + laundry.getRating() + "\n"
+                        + laundry.getServicesText() + "\n"
+                        + "https://www.google.com/maps/search/?api=1&query="
+                        + laundry.getLatitude() + "," + laundry.getLongitude();
+                Intent intent = new Intent(Intent.ACTION_SEND);
+                intent.setType("text/plain");
+                intent.putExtra(Intent.EXTRA_TEXT, text);
+                startActivity(Intent.createChooser(intent, getString(R.string.share_using)));
             }
         });
     }

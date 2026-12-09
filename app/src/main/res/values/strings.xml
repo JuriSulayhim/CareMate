@@ -24,7 +24,7 @@
     <string name="recently_added">Recently added</string>
     <string name="nothing_yet">Nothing added yet</string>
 
-    <!-- Options menu (Lecture 2) -->
+    <!-- Options menu -->
     <string name="menu_my_clothes">My Clothes</string>
     <string name="menu_nearby">Nearby Laundries</string>
     <string name="menu_care_guide">Care Guide</string>
@@ -89,6 +89,13 @@
     <string name="directions">Directions</string>
     <string name="no_phone">No phone number for this laundry</string>
     <string name="no_app">No app found to do this</string>
+    <string name="share">Share this laundry</string>
+    <string name="share_using">Share using</string>
+    <string name="rate_question">Would you recommend this laundry?</string>
+    <string name="rate_yes">Yes</string>
+    <string name="rate_no">No</string>
+    <string name="rate_thanks_yes">Thanks! Glad it was helpful.</string>
+    <string name="rate_thanks_no">Thanks for telling us.</string>
 
     <!-- Care Guide -->
     <string name="care_guide_intro">How to wash each fabric. Tap Suggest care when adding clothes to use this guide.</string>
@@ -97,7 +104,7 @@
     <string name="col_temp">Temp</string>
     <string name="col_care">Special care</string>
 
-    <!-- Lecture 4: string array resource -->
+    <!-- string array resource -->
     <string-array name="garment_types">
         <item>Abaya</item>
         <item>Clothes</item>

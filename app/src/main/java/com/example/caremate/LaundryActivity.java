@@ -24,6 +24,9 @@ import java.util.ArrayList;
 import java.util.Collections;
 import java.util.Comparator;
 
+import android.content.SharedPreferences;
+import android.util.Log;
+
 /** Screen 5 - Nearby Laundries (FR5 find, FR6 filter, FR8 map) */
 public class LaundryActivity extends AppCompatActivity implements OnMapReadyCallback {
 
@@ -34,6 +37,14 @@ public class LaundryActivity extends AppCompatActivity implements OnMapReadyCall
     // FR5: the user's current location. It is shown as a pin on the map,
     // and the distance to every laundry is measured from here.
     private static final LatLng CURRENT_LOCATION = new LatLng(26.3564625, 50.1774613);
+
+    // tag for the lifecycle messages in Logcat
+    private static final String TAG = "LaundryActivity";
+
+    // SharedPreferences file and key for the last filter the user chose
+    private static final String PREFS_NAME = "AbayaCarePrefs";
+    private static final String KEY_LAST_FILTER = "last_filter";
+    private SharedPreferences sharedPreferences;
 
     private DatabaseHelper dbHelper;
     private GoogleMap mMap;
@@ -61,8 +72,16 @@ public class LaundryActivity extends AppCompatActivity implements OnMapReadyCall
         txtStatus = findViewById(R.id.txtStatus);
         airplaneReceiver = new AirplaneModeReceiver();
 
-        // Filter sent from Care Details (can be null)
-        selectedService = getIntent().getStringExtra(EXTRA_SERVICE);
+        Log.d(TAG, "onCreate");
+
+        // if Care Details did not send a filter, use the last one the user chose
+        sharedPreferences = getSharedPreferences(PREFS_NAME, MODE_PRIVATE);
+        if (selectedService == null) {
+            String lastFilter = sharedPreferences.getString(KEY_LAST_FILTER, "");
+            if (!lastFilter.isEmpty()) {
+                selectedService = lastFilter;
+            }
+        }
 
         // Get the map fragment and wait until the map is ready
         SupportMapFragment mapFragment =
@@ -87,6 +106,14 @@ public class LaundryActivity extends AppCompatActivity implements OnMapReadyCall
             public void onClick(View v) {
                 selectedService = service;
                 highlightFilter(v.getId());
+                // save the chosen filter ("" means All)
+                SharedPreferences.Editor editor = sharedPreferences.edit();
+                if (service == null) {
+                    editor.putString(KEY_LAST_FILTER, "");
+                } else {
+                    editor.putString(KEY_LAST_FILTER, service);
+                }
+                editor.apply();
                 new LoadLaundriesTask().execute(selectedService);
             }
         });
@@ -137,9 +164,17 @@ public class LaundryActivity extends AppCompatActivity implements OnMapReadyCall
 
     // ------------------------------------------------------------------ Broadcast receiver
 
+    // lifecycle methods with Log.d (see the messages in Logcat, filter: LaundryActivity)
+    @Override
+    protected void onStart() {
+        super.onStart();
+        Log.d(TAG, "onStart");
+    }
+
     @Override
     protected void onResume() {
         super.onResume();
+        Log.d(TAG, "onResume");
         IntentFilter filter = new IntentFilter(Intent.ACTION_AIRPLANE_MODE_CHANGED);
         registerReceiver(airplaneReceiver, filter);
     }
@@ -147,10 +182,23 @@ public class LaundryActivity extends AppCompatActivity implements OnMapReadyCall
     @Override
     protected void onPause() {
         super.onPause();
+        Log.d(TAG, "onPause");
         unregisterReceiver(airplaneReceiver);
     }
 
-    // ------------------------------------------------------------------ AsyncTask (Lecture 14-15)
+    @Override
+    protected void onStop() {
+        super.onStop();
+        Log.d(TAG, "onStop");
+    }
+
+    @Override
+    protected void onDestroy() {
+        super.onDestroy();
+        Log.d(TAG, "onDestroy");
+    }
+
+    // ------------------------------------------------------------------ AsyncTask
 
     /** Reads the laundries from SQLite on a background thread, then shows them on the UI thread. */
     private class LoadLaundriesTask extends AsyncTask<String, Void, ArrayList<Laundry>> {
