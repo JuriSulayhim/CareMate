@@ -100,7 +100,7 @@
                 android:layout_marginBottom="8dp"
                 android:text="@string/section_care" />
 
-            <!-- FR3: fills the 3 fields below from the CareGuide table -->
+            <!-- Fill wash, temperature, and special care from the CareGuide table -->
             <Button
                 android:id="@+id/btnSuggest"
                 style="@style/ButtonOutline"

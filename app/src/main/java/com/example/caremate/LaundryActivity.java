@@ -27,15 +27,14 @@ import java.util.Comparator;
 import android.content.SharedPreferences;
 import android.util.Log;
 
-/** Screen 5 - Nearby Laundries (FR5 find, FR6 filter, FR8 map) */
+/** Displays nearby laundries with service filtering and map markers. */
 public class LaundryActivity extends AppCompatActivity implements OnMapReadyCallback {
 
     public static final String EXTRA_SERVICE = "service";
     public static final String EXTRA_LAUNDRY_ID = "laundry_id";
     public static final String EXTRA_DISTANCE = "distance";
 
-    // FR5: the user's current location. It is shown as a pin on the map,
-    // and the distance to every laundry is measured from here.
+    // Reference location shown as a map pin and used to calculate laundry distances.
     private static final LatLng CURRENT_LOCATION = new LatLng(26.3564625, 50.1774613);
 
     // tag for the lifecycle messages in Logcat
@@ -74,7 +73,8 @@ public class LaundryActivity extends AppCompatActivity implements OnMapReadyCall
 
         Log.d(TAG, "onCreate");
 
-        // if Care Details did not send a filter, use the last one the user chose
+        // Use the filter passed from Care Details first; otherwise restore the last saved filter.
+        selectedService = getIntent().getStringExtra(EXTRA_SERVICE);
         sharedPreferences = getSharedPreferences(PREFS_NAME, MODE_PRIVATE);
         if (selectedService == null) {
             String lastFilter = sharedPreferences.getString(KEY_LAST_FILTER, "");
@@ -88,7 +88,7 @@ public class LaundryActivity extends AppCompatActivity implements OnMapReadyCall
                 (SupportMapFragment) getSupportFragmentManager().findFragmentById(R.id.map);
         mapFragment.getMapAsync(this);
 
-        // FR6: filter buttons
+        // Service filter buttons
         setFilterButton(R.id.btnAll, null);
         setFilterButton(R.id.btnHandWash, DatabaseHelper.COL_HAND_WASH);
         setFilterButton(R.id.btnDryClean, DatabaseHelper.COL_DRY_CLEAN);
@@ -162,7 +162,7 @@ public class LaundryActivity extends AppCompatActivity implements OnMapReadyCall
         return R.id.btnAll;
     }
 
-    // ------------------------------------------------------------------ Broadcast receiver
+    // Lifecycle and broadcast receiver
 
     // lifecycle methods with Log.d (see the messages in Logcat, filter: LaundryActivity)
     @Override
@@ -198,7 +198,7 @@ public class LaundryActivity extends AppCompatActivity implements OnMapReadyCall
         Log.d(TAG, "onDestroy");
     }
 
-    // ------------------------------------------------------------------ AsyncTask
+    // Background laundry loading
 
     /** Reads the laundries from SQLite on a background thread, then shows them on the UI thread. */
     private class LoadLaundriesTask extends AsyncTask<String, Void, ArrayList<Laundry>> {
@@ -220,7 +220,7 @@ public class LaundryActivity extends AppCompatActivity implements OnMapReadyCall
                 laundry.setDistanceKm(result[0] / 1000.0);
             }
 
-            // FR5: nearest laundry first
+            // Sort nearest laundry first
             Collections.sort(laundries, new Comparator<Laundry>() {
                 @Override
                 public int compare(Laundry a, Laundry b) {

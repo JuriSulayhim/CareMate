@@ -9,7 +9,7 @@ import android.widget.TextView;
 
 import androidx.fragment.app.Fragment;
 
-/** Lab 7: a Fragment with its own layout, shown inside Laundry Details */
+/** Displays laundry recommendation feedback. */
 public class RateLaundryFragment extends Fragment {
 
     private TextView rateText;

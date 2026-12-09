@@ -10,7 +10,7 @@ import android.widget.Toast;
 
 import androidx.appcompat.app.AppCompatActivity;
 
-/** Screen 4 - Care Details (FR1: view, edit, delete. FR3: care recommendations) */
+/** Displays care details and actions for a selected garment. */
 public class CareDetailsActivity extends AppCompatActivity {
     private DatabaseHelper dbHelper;
     private int garmentId;
@@ -24,7 +24,7 @@ public class CareDetailsActivity extends AppCompatActivity {
         super.onCreate(savedInstanceState);
         setContentView(R.layout.activity_care_details);
 
-        // Show the back arrow (←) in the app bar - new
+        // Show the back arrow in the app bar
         if (getSupportActionBar() != null) {
             getSupportActionBar().setDisplayHomeAsUpEnabled(true);
         }
@@ -45,6 +45,7 @@ public class CareDetailsActivity extends AppCompatActivity {
 
         Button btnEdit = findViewById(R.id.btnEdit);
         Button btnDelete = findViewById(R.id.btnDelete);
+        Button btnShareCare = findViewById(R.id.btnShareCare);
         Button btnFindLaundry = findViewById(R.id.btnFindLaundry);
 
         btnEdit.setOnClickListener(new View.OnClickListener() {
@@ -72,6 +73,13 @@ public class CareDetailsActivity extends AppCompatActivity {
                 Intent intent = new Intent(CareDetailsActivity.this, LaundryActivity.class);
                 intent.putExtra(LaundryActivity.EXTRA_SERVICE, getNeededService());
                 startActivity(intent);
+            }
+        });
+
+        btnShareCare.setOnClickListener(new View.OnClickListener() {
+            @Override
+            public void onClick(View v) {
+                shareCareInstructions();
             }
         });
     }
@@ -118,6 +126,34 @@ public class CareDetailsActivity extends AppCompatActivity {
             return DatabaseHelper.COL_DELICATE;
         }
         return null;
+    }
+
+    /** Shares the selected garment's care instructions via a plain-text chooser. */
+    private void shareCareInstructions() {
+        if (garment == null) {
+            return;
+        }
+
+        StringBuilder text = new StringBuilder();
+        text.append(garment.getName());
+        if (garment.getType() != null && !garment.getType().isEmpty()
+                && garment.getMaterial() != null && !garment.getMaterial().isEmpty()) {
+            text.append(" (").append(garment.getType()).append(" · ").append(garment.getMaterial()).append(")");
+        }
+        if (garment.getWashMethod() != null && !garment.getWashMethod().isEmpty()) {
+            text.append("\n").append(getString(R.string.wash_method)).append(": ").append(garment.getWashMethod());
+        }
+        if (garment.getTemperature() != null && !garment.getTemperature().isEmpty()) {
+            text.append("\n").append(getString(R.string.temperature)).append(": ").append(garment.getTemperature());
+        }
+        if (garment.getSpecialCare() != null && !garment.getSpecialCare().isEmpty()) {
+            text.append("\n").append(getString(R.string.special_care)).append(": ").append(garment.getSpecialCare());
+        }
+
+        Intent intent = new Intent(Intent.ACTION_SEND);
+        intent.setType("text/plain");
+        intent.putExtra(Intent.EXTRA_TEXT, text.toString());
+        startActivity(Intent.createChooser(intent, getString(R.string.share_using)));
     }
 
     /** Back arrow in the app bar: close this screen and return to the previous one */

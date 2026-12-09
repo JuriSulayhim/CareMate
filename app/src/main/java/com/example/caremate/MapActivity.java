@@ -16,7 +16,7 @@ import com.google.android.gms.maps.model.MarkerOptions;
 
 import java.util.ArrayList;
 
-/** Laundry Map (FR8): displays all laundry locations on a Google Map (Lecture 12-13) */
+/** Displays all laundry locations on a full-screen Google Map. */
 public class MapActivity extends AppCompatActivity implements OnMapReadyCallback {
 
     // The user's current location (the same point as in LaundryActivity)

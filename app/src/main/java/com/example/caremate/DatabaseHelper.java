@@ -9,8 +9,7 @@ import android.database.sqlite.SQLiteOpenHelper;
 import java.util.ArrayList;
 
 /**
- * creates and manages the SQLite database.
- * Tables: garment, laundry, care_guide (same as the project report).
+ * Creates and manages the SQLite database (garment, laundry, care_guide tables).
  */
 public class DatabaseHelper extends SQLiteOpenHelper {
 
@@ -108,7 +107,7 @@ public class DatabaseHelper extends SQLiteOpenHelper {
         onCreate(db);
     }
 
-    // ------------------------------------------------------------------ sample data
+    // Sample data
 
     private void addSampleData(SQLiteDatabase db) {
         // Care guide (one row per material)
@@ -121,7 +120,7 @@ public class DatabaseHelper extends SQLiteOpenHelper {
         insertCare(db, "Cotton", "Machine (gentle)", 40, "Wash with similar colours. Tumble dry low or hang to dry.");
         insertCare(db, "Linen", "Machine (gentle)", 30, "Iron while still a little damp.");
 
-        // Care guide for embellishments (FR4). These rows are for any material.
+        // Care guide entries for embellishments (apply to any material)
         insertEmbellishmentCare(db, "Embroidery", "Hand wash", 30, "Turn inside out to protect the embroidery. Do not iron directly on it.");
         insertEmbellishmentCare(db, "Beads", "Hand wash", 0, "Hand wash only and never tumble dry, beads can come loose.");
         insertEmbellishmentCare(db, "Sequins", "Hand wash", 0, "Turn inside out. Do not iron directly on sequins.");
@@ -194,7 +193,7 @@ public class DatabaseHelper extends SQLiteOpenHelper {
         db.insert(TABLE_LAUNDRY, null, values);
     }
 
-    // ------------------------------------------------------------------ garments (FR1, FR2)
+    // Garment queries
 
     private ContentValues garmentValues(Garment garment) {
         ContentValues values = new ContentValues();
@@ -282,7 +281,7 @@ public class DatabaseHelper extends SQLiteOpenHelper {
         return garment;
     }
 
-    // ------------------------------------------------------------------ laundries (FR5, FR6, FR7)
+    // Laundry queries
 
     /**
      * @param serviceColumn for example COL_HAND_WASH, or null to get all laundries
@@ -342,7 +341,7 @@ public class DatabaseHelper extends SQLiteOpenHelper {
         return laundry;
     }
 
-    // ------------------------------------------------------------------ care guide (FR3, FR4)
+    // Care guide queries
 
     public ArrayList<CareGuide> getAllCareGuides() {
         ArrayList<CareGuide> list = new ArrayList<>();

@@ -33,7 +33,7 @@ public class MainActivity extends AppCompatActivity {
         Button btnCareGuide = findViewById(R.id.btnCareGuide);
         Button btnNearby = findViewById(R.id.btnNearby);
 
-        // Lecture 6: explicit intents start our own activities
+        // Navigate to the main feature screens
         btnMyClothes.setOnClickListener(new View.OnClickListener() {
             @Override
             public void onClick(View v) {
@@ -58,7 +58,7 @@ public class MainActivity extends AppCompatActivity {
             }
         });
 
-        // Lecture 12-13: MapActivity shows all laundries on a Google Map
+        // Open the full-screen laundry map
         btnNearby.setOnClickListener(new View.OnClickListener() {
             @Override
             public void onClick(View v) {
@@ -68,7 +68,7 @@ public class MainActivity extends AppCompatActivity {
         });
     }
 
-    // Lecture 5: onResume runs every time we come back to this screen, so the data is always fresh
+    // Refresh reminder and recent garment when returning to Home
     @Override
     protected void onResume() {
         super.onResume();
@@ -103,7 +103,7 @@ public class MainActivity extends AppCompatActivity {
         txtReminder.setText(text);
     }
 
-    // Lecture 2: options menu in the app bar
+    // Inflate the app bar options menu
     @Override
     public boolean onCreateOptionsMenu(Menu menu) {
         getMenuInflater().inflate(R.menu.menu_main, menu);
