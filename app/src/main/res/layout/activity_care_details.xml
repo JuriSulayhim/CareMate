@@ -77,7 +77,7 @@
                 style="@style/SectionTitle"
                 android:text="@string/recommended_care" />
 
-            <!-- Lecture 2: TableLayout - label on the left, value on the right -->
+            <!-- Recommended care summary -->
             <TableLayout
                 android:layout_width="match_parent"
                 android:layout_height="wrap_content"
@@ -186,6 +186,14 @@
                     android:drawableStart="@drawable/ic_delete"
                     android:text="@string/delete" />
             </LinearLayout>
+
+            <Button
+                android:id="@+id/btnShareCare"
+                style="@style/ButtonOutline"
+                android:layout_height="50dp"
+                android:layout_marginTop="12dp"
+                android:drawableStart="@drawable/ic_share"
+                android:text="@string/share_care_instructions" />
         </LinearLayout>
     </ScrollView>
 

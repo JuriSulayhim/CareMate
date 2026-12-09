@@ -1,15 +1,15 @@
 package com.example.caremate;
 
 import android.os.Bundle;
-import android.widget.TableLayout;
-import android.widget.TableRow;
+import android.view.View;
+import android.widget.LinearLayout;
 import android.widget.TextView;
 
 import androidx.appcompat.app.AppCompatActivity;
 
 import java.util.ArrayList;
 
-/** Care Guide (FR4): shows the care_guide table as a TableLayout */
+/** Displays fabric and embellishment care instructions from the database. */
 public class CareGuideActivity extends AppCompatActivity {
 
     @Override
@@ -17,44 +17,35 @@ public class CareGuideActivity extends AppCompatActivity {
         super.onCreate(savedInstanceState);
         setContentView(R.layout.activity_care_guide);
 
-        // Show the back arrow (←) in the app bar
         if (getSupportActionBar() != null) {
             getSupportActionBar().setDisplayHomeAsUpEnabled(true);
         }
 
-        TableLayout tableGuide = findViewById(R.id.tableGuide);
+        LinearLayout guideList = findViewById(R.id.guideList);
         DatabaseHelper dbHelper = new DatabaseHelper(this);
         ArrayList<CareGuide> guides = dbHelper.getAllCareGuides();
 
-        // create the rows in Java (programmatic approach)
         for (int i = 0; i < guides.size(); i++) {
             CareGuide care = guides.get(i);
-            TableRow row = new TableRow(this);
-            if (i % 2 == 0) {
-                row.setBackgroundResource(R.color.white);
-            }
-            // Embellishment rows have material "Any", so show the embellishment name instead
-            if (care.getMaterial().equals("Any")) {
-                row.addView(makeCell(care.getEmbellishment()));
+            View card = getLayoutInflater().inflate(R.layout.item_care_guide, guideList, false);
+            TextView txtMaterial = card.findViewById(R.id.txtMaterial);
+            TextView txtWash = card.findViewById(R.id.txtWash);
+            TextView txtTemp = card.findViewById(R.id.txtTemp);
+            TextView txtSpecialCare = card.findViewById(R.id.txtSpecialCare);
+
+            // Embellishment rows store "Any" as the material, so display the embellishment name instead.
+            if ("Any".equals(care.getMaterial())) {
+                txtMaterial.setText(care.getEmbellishment());
             } else {
-                row.addView(makeCell(care.getMaterial()));
+                txtMaterial.setText(care.getMaterial());
             }
-            row.addView(makeCell(care.getWashMethod()));
-            row.addView(makeCell(care.getTemperatureText()));
-            row.addView(makeCell(care.getSpecialCare()));
-            tableGuide.addView(row);
+            txtWash.setText(care.getWashMethod());
+            txtTemp.setText(care.getTemperatureText());
+            txtSpecialCare.setText(care.getSpecialCare());
+            guideList.addView(card);
         }
     }
 
-    private TextView makeCell(String text) {
-        TextView cell = new TextView(this);
-        cell.setText(text);
-        cell.setPadding(16, 16, 16, 16);
-        cell.setTextColor(getResources().getColor(R.color.text_dark));
-        return cell;
-    }
-
-    /** Back arrow in the app bar: close this screen and return to the previous one */
     @Override
     public boolean onSupportNavigateUp() {
         finish();

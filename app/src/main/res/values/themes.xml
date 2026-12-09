@@ -9,7 +9,7 @@
         <item name="android:textColorPrimary">@color/text_dark</item>
     </style>
 
-    <!-- Lecture 4: styles.xml - reusable looks for views -->
+    <!-- Reusable view styles -->
 
     <!-- Big plum button -->
     <style name="ButtonPrimary">

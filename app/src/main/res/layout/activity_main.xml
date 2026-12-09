@@ -88,7 +88,7 @@
                 android:textStyle="bold" />
         </LinearLayout>
 
-        <!-- 2 x 2 tiles (Lecture 2: weight) -->
+        <!-- 2 x 2 navigation tiles -->
         <LinearLayout
             android:layout_width="match_parent"
             android:layout_height="wrap_content"

@@ -18,9 +18,8 @@ import java.io.FileOutputStream;
 import java.io.InputStream;
 
 /**
- * This screen is used to add a new garment or edit an old one.
- * If an id comes with the intent it is edit mode otherwise it is add mode.
- * It covers FR1 FR2 and FR3.
+ * Allows adding a new garment or editing an existing one.
+ * Opens in edit mode when a garment ID is passed in the intent.
  */
 public class AddGarmentActivity extends AppCompatActivity {
 
@@ -109,7 +108,7 @@ public class AddGarmentActivity extends AppCompatActivity {
         GarmentActivity.showPhoto(imgPhoto, garment);
     }
 
-    /** FR3: gets the care for this material from the database and fills the care fields */
+    /** Fills care recommendations from the database for the entered material and embellishment. */
     private void suggestCare() {
         String material = editMaterial.getText().toString().trim();
         String embellishment = editEmbellishment.getText().toString().trim();

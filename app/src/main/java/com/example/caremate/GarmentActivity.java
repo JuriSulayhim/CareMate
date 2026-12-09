@@ -14,7 +14,7 @@ import androidx.appcompat.app.AppCompatActivity;
 
 import java.util.ArrayList;
 
-/** Screen 2 - My Clothes (FR1: view all garments) */
+/** Displays the user's saved garments. */
 public class GarmentActivity extends AppCompatActivity {
 
     public static final String EXTRA_GARMENT_ID = "garment_id";

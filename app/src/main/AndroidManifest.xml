@@ -1,5 +1,5 @@
 <manifest xmlns:android="http://schemas.android.com/apk/res/android">
-    <!--  Lecture 12-13: permissions for the map and location  -->
+    <!-- Map and location permissions -->
     <uses-permission android:name="android.permission.INTERNET"/>
     <uses-permission android:name="android.permission.ACCESS_NETWORK_STATE"/>
     <uses-permission android:name="android.permission.ACCESS_FINE_LOCATION"/>
@@ -20,9 +20,9 @@
         </intent>
     </queries>
     <application android:allowBackup="true" android:icon="@drawable/ic_launcher" android:label="@string/app_name" android:supportsRtl="true" android:theme="@style/Theme.CareMate">
-        <!--  Lecture 12-13: put YOUR Google Maps API key here  -->
+        <!-- Google Maps API key -->
         <meta-data android:name="com.google.android.geo.API_KEY" android:value="AIzaSyBonAGG4BjMi8prVvkMSZHgRt1uSM33gHE"/>
-        <!--  Lecture 4: every activity must be declared in the manifest  -->
+        <!-- Application screens -->
         <activity android:name=".MainActivity" android:exported="true">
             <intent-filter>
                 <action android:name="android.intent.action.MAIN"/>

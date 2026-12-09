@@ -17,7 +17,7 @@ import com.google.android.gms.maps.SupportMapFragment;
 import com.google.android.gms.maps.model.LatLng;
 import com.google.android.gms.maps.model.MarkerOptions;
 
-/** Screen 6 - Laundry Details (FR7 details, FR8 directions) */
+/** Displays details, map marker, actions, and rating for a laundry. */
 public class LaundryDetailsActivity extends AppCompatActivity implements OnMapReadyCallback {
 
     private Laundry laundry;
