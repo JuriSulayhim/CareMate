@@ -9,7 +9,12 @@ import android.widget.Button;
 import android.widget.ImageView;
 import android.widget.LinearLayout;
 import android.widget.TextView;
+import android.widget.Toast;
 
+import androidx.activity.result.ActivityResult;
+import androidx.activity.result.ActivityResultCallback;
+import androidx.activity.result.ActivityResultLauncher;
+import androidx.activity.result.contract.ActivityResultContracts;
 import androidx.appcompat.app.AppCompatActivity;
 
 import java.util.ArrayList;
@@ -20,9 +25,15 @@ public class GarmentActivity extends AppCompatActivity {
     // Key used to send the garment id to other screens
     public static final String EXTRA_GARMENT_ID = "garment_id";
 
+    // Key used to send the garment name back from Add Clothing
+    public static final String EXTRA_GARMENT_NAME = "garment_name";
+
     private DatabaseHelper dbHelper;
     private LinearLayout garmentList;
     private TextView txtEmpty;
+
+    // used to open Add Clothing and get its result back
+    private ActivityResultLauncher<Intent> addGarmentLauncher;
 
     @Override
     protected void onCreate(Bundle savedInstanceState) {
@@ -38,12 +49,33 @@ public class GarmentActivity extends AppCompatActivity {
         garmentList = findViewById(R.id.garmentList);
         txtEmpty = findViewById(R.id.txtEmpty);
 
+        // runs when Add Clothing sends back a result
+        addGarmentLauncher = registerForActivityResult(
+                new ActivityResultContracts.StartActivityForResult(),
+                new ActivityResultCallback<ActivityResult>() {
+                    @Override
+                    public void onActivityResult(ActivityResult result) {
+                        if (result.getResultCode() == RESULT_OK && result.getData() != null) {
+                            String name = result.getData().getStringExtra(EXTRA_GARMENT_NAME);
+                            Toast.makeText(GarmentActivity.this, name + " saved", Toast.LENGTH_SHORT).show();
+
+                            // a new garment sends its id so we open its Care Details
+                            int newId = result.getData().getIntExtra(EXTRA_GARMENT_ID, -1);
+                            if (newId != -1) {
+                                Intent intent = new Intent(GarmentActivity.this, CareDetailsActivity.class);
+                                intent.putExtra(EXTRA_GARMENT_ID, newId);
+                                startActivity(intent);
+                            }
+                        }
+                    }
+                });
+
         Button btnAdd = findViewById(R.id.btnAdd);
         btnAdd.setOnClickListener(new View.OnClickListener() {
             @Override
             public void onClick(View v) {
                 Intent intent = new Intent(GarmentActivity.this, AddGarmentActivity.class);
-                startActivity(intent);
+                addGarmentLauncher.launch(intent);
             }
         });
     }

@@ -181,19 +181,23 @@ public class AddGarmentActivity extends AppCompatActivity {
                 editSpecialCare.getText().toString().trim(),
                 imagePath);
 
+        // the result that goes back to the screen that opened this one
+        Intent result = new Intent();
+        result.putExtra(GarmentActivity.EXTRA_GARMENT_NAME, name);
+
         if (garmentId == -1) {
-            // new garment so save it then open Care Details
+            // new garment so save it and send its id back to open Care Details
             long newId = dbHelper.addGarment(garment);
-            Intent intent = new Intent(AddGarmentActivity.this, CareDetailsActivity.class);
-            intent.putExtra(GarmentActivity.EXTRA_GARMENT_ID, (int) newId);
-            startActivity(intent);
+            result.putExtra(GarmentActivity.EXTRA_GARMENT_ID, (int) newId);
         } else {
             // editing so keep the same id
             garment.setId(garmentId);
             dbHelper.updateGarment(garment);
+            // edit mode has no launcher so show the message here
+            Toast.makeText(this, R.string.saved, Toast.LENGTH_SHORT).show();
         }
 
-        Toast.makeText(this, R.string.saved, Toast.LENGTH_SHORT).show();
+        setResult(RESULT_OK, result);
         finish();   // close this screen and go back
     }
 
