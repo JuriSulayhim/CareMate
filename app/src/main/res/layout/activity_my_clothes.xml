@@ -1,11 +1,15 @@
 <?xml version="1.0" encoding="utf-8"?>
-<!-- Screen 2: My Clothes -->
+
+
+<!-- My Clothes screen: list of saved garments and an Add button -->
+
 <LinearLayout xmlns:android="http://schemas.android.com/apk/res/android"
     android:layout_width="match_parent"
     android:layout_height="match_parent"
     android:background="@color/background"
     android:orientation="vertical">
 
+    <!-- Empty message, shown only when there are no garments -->
     <TextView
         android:id="@+id/txtEmpty"
         android:layout_width="match_parent"

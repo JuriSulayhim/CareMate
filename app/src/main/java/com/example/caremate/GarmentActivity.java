@@ -17,6 +17,7 @@ import java.util.ArrayList;
 /** Displays the user's saved garments. */
 public class GarmentActivity extends AppCompatActivity {
 
+    // Key used to send the garment id to other screens
     public static final String EXTRA_GARMENT_ID = "garment_id";
 
     private DatabaseHelper dbHelper;
@@ -54,9 +55,12 @@ public class GarmentActivity extends AppCompatActivity {
         showGarments();
     }
 
+    // Load all garments from the database and show one row for each
     private void showGarments() {
         garmentList.removeAllViews();
         ArrayList<Garment> garments = dbHelper.getAllGarments();
+
+        // Show the empty message only when there are no garments
 
         if (garments.isEmpty()) {
             txtEmpty.setVisibility(View.VISIBLE);
@@ -76,8 +80,10 @@ public class GarmentActivity extends AppCompatActivity {
 
             txtName.setText(garment.getName());
             txtInfo.setText(garment.getType() + " · " + garment.getMaterial());
+
+            // Add a Delicate warning for delicate garments
             if (garment.isDelicate()) {
-                txtWash.setText("⚠ Delicate · " + garment.getWashMethod());
+                txtWash.setText(getString(R.string.delicate_warning) + " · " + garment.getWashMethod());
             } else {
                 txtWash.setText(garment.getWashMethod());
             }
