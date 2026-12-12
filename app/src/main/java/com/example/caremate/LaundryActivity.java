@@ -41,7 +41,7 @@ public class LaundryActivity extends AppCompatActivity implements OnMapReadyCall
     private static final String TAG = "LaundryActivity";
 
     // SharedPreferences file and key for the last filter the user chose
-    private static final String PREFS_NAME = "AbayaCarePrefs";
+    private static final String PREFS_NAME = "CareMatePrefs";
     private static final String KEY_LAST_FILTER = "last_filter";
     private SharedPreferences sharedPreferences;
 
